@@ -427,6 +427,38 @@ body.mode-tasks .task-done-card h2{font-size:24px}
   body.mode-tasks .task-list{overflow-y:auto}
 }
 @media(max-width:560px){body.mode-tasks .stats{grid-template-columns:1fr 1fr}body.mode-tasks .stat:first-child{grid-column:1/-1}}
+
+/* ===== v8: Tasks page must look different from Live session ===== */
+body.mode-tasks{--pri:#0D9488;--pri-ink:#fff;--soft:#E6F7F5;--bg:#F4F8F7;--ok:#16A34A}
+[data-theme=dark] body.mode-tasks{--pri:#2DD4BF;--pri-ink:#042F2E;--soft:rgba(45,212,191,.12);--bg:#0B1413;--card:#111C1B;--line:#1F3330;--mute:#8FB0AB}
+body.mode-tasks,[data-theme=dark] body.mode-tasks{background:var(--bg)!important}
+/* no live-room leftovers, also in fullscreen */
+body.mode-tasks .fs-part,body.mode-tasks .vtoasts,body.mode-tasks #partPanel,body.mode-tasks #viewerBtn,body.mode-tasks #recBadge,body.mode-tasks .gallery-strip,body.mode-tasks .chat-wrap,body.mode-tasks .code-card,body.mode-tasks .unmute-hint{display:none!important}
+body.mode-tasks .video-card:fullscreen .fs-part,body.mode-tasks .video-card:-webkit-full-screen .fs-part,body.mode-tasks .video-card.pseudo .fs-part{display:none!important}
+/* top bar: clear "course" identity */
+body.mode-tasks .topbar{border-bottom:3px solid var(--pri)}
+body.mode-tasks .tb-chips::before{content:"📚 SELF-PACED TASKS";font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:6px 12px;border-radius:8px;background:var(--pri);color:var(--pri-ink);white-space:nowrap}
+body.mode-tasks .brand-logo-container{border-radius:10px}
+/* square, flat course cards instead of glass live cards */
+body.mode-tasks .task-banner,body.mode-tasks .access-box,body.mode-tasks .task-panel,body.mode-tasks .stat,body.mode-tasks .info-box{backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:10px;box-shadow:none;background:var(--card)}
+body.mode-tasks .task-banner{border-left:6px solid var(--pri);margin-bottom:10px}
+body.mode-tasks .access-box{border-left:6px solid var(--pri);padding:12px 16px}
+body.mode-tasks .progress-fill{background:var(--pri)}
+body.mode-tasks .video-card{border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+body.mode-tasks .video-hud{background:var(--pri);color:var(--pri-ink);border-radius:6px;font-size:12px;padding:6px 12px}
+body.mode-tasks .stats{grid-template-columns:repeat(3,1fr)}
+body.mode-tasks .stat:first-child{grid-column:auto}
+body.mode-tasks .btn.active-ready{background:var(--pri);color:var(--pri-ink)}
+body.mode-tasks .t-item{border-radius:8px}
+body.mode-tasks .t-item.cur{border-left:5px solid var(--pri)}
+body.mode-tasks .t-item.done .t-num{background:var(--ok)}
+body.mode-tasks .countdown{background:var(--soft);border-left:4px solid var(--pri);border-radius:8px}
+/* course layout: lesson list on the LEFT, player on the right (live room is the reverse) */
+@media(min-width:900px){
+  body.mode-tasks .stage-layout{grid-template-columns:370px minmax(0,1fr)}
+  body.mode-tasks .task-panel{order:-1}
+}
+
 </style>
 </head>
 <body>
