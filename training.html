@@ -198,11 +198,10 @@ img{max-width:100%}
 .cert-candidate{font-size:24px;font-weight:800;color:#2F54EB;margin-top:14px}
 .cert-actions{display:flex;gap:10px;flex-wrap:wrap}.cert-actions button{flex:1;min-width:140px;height:46px;border:0;border-radius:12px;font-weight:700;cursor:pointer}
 
-
 /* ---- v3: meeting-room look ---- */
 [data-theme=dark]{--bg:#070B16;--card:rgba(18,27,50,.72);--line:rgba(120,140,190,.18);--soft:rgba(108,139,255,.14)}
 body{background:radial-gradient(900px 520px at 88% -8%,rgba(47,84,235,.30),transparent 60%),radial-gradient(700px 500px at -10% 35%,rgba(14,165,164,.16),transparent 60%),var(--bg);background-attachment:fixed}
-.access-box,.stat,.chat-panel,.info-box,.g-tile,.topbar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.access-box,.stat,.chat-panel,.info-box,.g-tile,.topbar,.task-panel{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .viewer{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:700;color:var(--ink)}
 .g-tile.more{cursor:pointer;border-style:dashed}.g-tile.more .g-avatar{background:var(--pri)!important;color:var(--pri-ink)}
 .code-card{display:flex;gap:14px;margin-top:12px;padding:16px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--pri) 45%,transparent);background:linear-gradient(135deg,var(--soft),transparent)}
@@ -226,6 +225,41 @@ body{background:radial-gradient(900px 520px at 88% -8%,rgba(47,84,235,.30),trans
 .pr .pn{font-size:14px;font-weight:700}.pr .ps{font-size:12px;color:#8FA0C2}
 .pr>div:nth-child(2){flex:1;min-width:0}.pr .pm{font-size:12px;color:#8FA0C2}
 .pr .tag{font-size:10px;font-weight:700;background:#2F54EB;color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px}
+
+/* TASKS PIPELINE UI */
+.task-banner{display:none;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;margin-bottom:12px;border-radius:var(--r);background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 16%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--pri) 40%,transparent)}
+.task-banner.show{display:flex}
+.tb-left h3{font-size:15px;font-weight:800}.tb-left p{font-size:12.5px;color:var(--mute)}
+.tb-pill{font-size:12px;font-weight:800;padding:6px 12px;border-radius:99px;background:var(--pri);color:var(--pri-ink);white-space:nowrap}
+.task-panel{display:none;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.task-panel.show{display:flex}
+.task-head{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-bottom:1px solid var(--line);font-weight:800;font-size:14px}
+.task-head small{font-size:12px;color:var(--pri);font-weight:700}
+.task-list{padding:10px;display:flex;flex-direction:column;gap:8px;max-height:470px;overflow-y:auto}
+.t-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);text-align:left;cursor:pointer;transition:.2s;width:100%}
+.t-item.cur{border-color:var(--pri);background:var(--soft)}
+.t-item.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.t-item.locked{opacity:.52;cursor:not-allowed}
+.t-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;background:var(--card);border:1px solid var(--line)}
+.t-item.done .t-num{background:var(--ok);color:#fff;border-color:var(--ok)}
+.t-item.cur .t-num{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.t-info{flex:1;min-width:0}
+.t-title{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mute);margin-top:2px}
+.t-tag{font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;background:rgba(47,84,235,.12);color:var(--pri)}
+.t-tag.tut{background:rgba(14,165,164,.14);color:#0EA5A4}
+.t-st{font-size:12px;font-weight:800;flex:none}
+.task-done-card{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 20px;margin-top:12px;box-shadow:var(--sh)}
+.task-done-card.show{display:block;animation:rise .45s both}
+.task-done-card h2{font-size:21px;font-weight:800;margin:8px 0 6px}
+.task-done-card p{font-size:14px;color:var(--mute);max-width:440px;margin:0 auto 16px}
+.task-done-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.task-done-actions button{height:46px;padding:0 20px;border:0;border-radius:12px;font-weight:700;cursor:pointer}
+.btn-pri{background:var(--pri);color:var(--pri-ink)}
+.btn-sec{background:var(--soft);color:var(--ink);border:1px solid var(--line)!important}
+body.mode-tasks .gallery-strip,body.mode-tasks .chat-wrap,body.mode-tasks .code-card,body.mode-tasks .retention-alert{display:none!important}
+body.mode-tasks .task-panel{display:flex}
+
 @media(min-width:900px){
   .auth-shell{flex-direction:row}
   .auth-side{flex:1.1;padding:56px 56px;display:flex;flex-direction:column;justify-content:center}
@@ -234,7 +268,7 @@ body{background:radial-gradient(900px 520px at 88% -8%,rgba(47,84,235,.30),trans
   .chip{display:inline-block}
   .page{padding:20px}
   .stage-layout{grid-template-columns:minmax(0,1fr) 360px;align-items:start}
-  .chat-wrap{position:sticky;top:76px}.chat-panel{height:min(520px,calc(100vh - 170px));min-height:380px}
+  .chat-wrap,.task-panel{position:sticky;top:76px}.chat-panel{height:min(520px,calc(100vh - 170px));min-height:380px}
   .stats{grid-template-columns:repeat(4,1fr)}.stat:first-child{grid-column:auto}
   .g-tile{flex-basis:130px}
 }
@@ -283,7 +317,6 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 @keyframes selpop{50%{transform:scale(1.05)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sheen{to{background-position:200% center}}
-/* login */
 .auth-overlay{transition:opacity .45s ease,transform .45s ease}
 .auth-overlay.leaving{opacity:0;transform:scale(1.03);pointer-events:none}
 .auth-side{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
@@ -308,7 +341,6 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 .auth-btn:disabled{position:relative;cursor:wait}
 .auth-btn:disabled span::before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;animation:spin .7s linear infinite}
 .auth-error-msg{animation:shake .45s}
-/* app */
 .topbar{animation:slideDown .5s cubic-bezier(.2,.8,.2,1) backwards}
 .video-card{animation:fadeUp .65s .1s cubic-bezier(.2,.8,.2,1) backwards}
 .chat-panel{animation:fadeUp .65s .25s cubic-bezier(.2,.8,.2,1) backwards}
@@ -431,7 +463,7 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
   <div class="fs-sheet">
     <div class="fs-ico" style="background:rgba(245,158,11,.15)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
     <h3 id="lvTitle">Leave this session?</h3>
-    <p>Your session is still running. If you leave now, today's watch time will not be saved and you will have to join again from the start.</p>
+    <p>Your session is still running. If you leave now, current watch progress will not be saved and you will have to restart this video.</p>
     <button class="go" id="lvStay">Stay in session</button>
     <button class="later" id="lvLeave">Leave anyway</button>
   </div>
@@ -459,7 +491,7 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
       <div class="brand-logo-container"><img class="brand-logo-img" src="https://lh3.googleusercontent.com/d/1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N" alt="TARA Logo" onerror="this.src='https://drive.google.com/thumbnail?id=1gAwBqDUpuhKTTrRKgl-DozInsUQPip6N&sz=w200'"></div>
       <div class="brand-text"><div class="brand">Foundation Session</div><div class="brand-sub" id="headerModuleTag">Induction Program · Day 1 of 3</div></div>
     </div>
-    <div class="tb-chips"><span class="chip">Room 942-8812</span><span class="rec-badge"><i></i>REC</span></div>
+    <div class="tb-chips"><span class="chip">Room 942-8812</span><span class="rec-badge" id="recBadge"><i></i>REC</span></div>
     <button class="theme-switch theme-btn" id="themeToggle" aria-label="Toggle theme"><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24"><path d="M21 13.2A9 9 0 1 1 10.8 3a7 7 0 0 0 10.2 10.2z"/></svg></button>
   </div>
 </header>
@@ -471,6 +503,11 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
   </div>
   <div class="countdown" id="topCountdown">Checking window…</div>
   <div class="retention-alert" id="retentionBadge"><span><b>Final stage.</b> Under 15 minutes left. Stay with the video, the passcode appears shortly.</span></div>
+
+  <div class="task-banner" id="taskBanner">
+    <div class="tb-left"><h3 id="taskBannerTitle">Day 1 Mandatory Tasks</h3><p id="taskBannerSub">Complete each task in sequence to unlock your next live session.</p></div>
+    <span class="tb-pill" id="taskBannerPill">0 / 0 Done</span>
+  </div>
 
   <div class="access-box">
     <div class="access-top"><span id="progressModuleTitle"><b>Module 1</b></span><span id="progressPercent"><b>33%</b></span></div>
@@ -497,10 +534,10 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
       </div>
       <div class="stats">
         <div class="stat"><div class="stat-label">Candidate</div><div class="stat-value" id="hudCandidateName" style="color:var(--pri)">--</div></div>
-        <div class="stat"><div class="stat-label">Time in session</div><div class="stat-value" id="hudStreamClock">00:00</div></div>
-        <div class="stat"><div class="stat-label">Attention</div><div class="stat-value" id="hudWatchTimer" style="color:#16A34A;font-size:13.5px">Live</div></div>
+        <div class="stat"><div class="stat-label" id="statClockLabel">Time in session</div><div class="stat-value" id="hudStreamClock">00:00</div></div>
+        <div class="stat"><div class="stat-label" id="statAttLabel">Attention</div><div class="stat-value" id="hudWatchTimer" style="color:#16A34A;font-size:13.5px">Live</div></div>
         <div class="stat"><div class="stat-label">Status</div><div class="stat-value" id="trainingStatus">Checking…</div></div>
-        <div class="stat"><div class="stat-label">Attendees</div><div class="stat-value"><span class="attendee-badge" id="hudAttendees">--</span></div></div>
+        <div class="stat" id="statAttendeeBox"><div class="stat-label">Attendees</div><div class="stat-value"><span class="attendee-badge" id="hudAttendees">--</span></div></div>
       </div>
     </div>
     <aside class="ppanel" id="partPanel" aria-label="Participants"><div class="pph"><b>Participants (<span id="ppCount">0</span>)</b><button id="ppClose" aria-label="Close">✕</button></div><input id="ppSearch" placeholder="Search participants" autocomplete="off"><div id="ppList"></div></aside>
@@ -510,17 +547,30 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
         <div class="cb-r"><span class="cb-new" id="cbNew">0</span><button type="button" class="cb-sw" id="chatSw" role="switch" aria-checked="true" aria-label="Turn live chat on or off"></button></div>
       </div>
       <div class="chat-panel">
-        
         <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
         <div class="chat-form"><input type="text" id="chatInput" maxlength="200" placeholder="Type a message…" autocomplete="off" enterkeyhint="send"><button type="button" id="chatSendBtn">Send</button></div>
       </div>
     </aside>
+
+    <aside class="task-panel" id="taskPanel">
+      <div class="task-head"><span id="taskPanelHead">Session Tasks</span><small id="taskPanelCount">0/0</small></div>
+      <div class="task-list" id="taskList"></div>
+    </aside>
+  </div>
+
+  <div class="task-done-card" id="taskDoneCard">
+    <div style="font-size:40px">🎉</div>
+    <h2 id="taskDoneTitle">All Day 1 Tasks Completed!</h2>
+    <p id="taskDoneDesc">Great job! Your mandatory modules are verified. You can now proceed to your next scheduled live session, or re-watch any Tutorial video from the list anytime.</p>
+    <div class="task-done-actions">
+      <button type="button" class="btn-pri" id="taskDoneNextBtn">Proceed to Next Session</button>
+    </div>
   </div>
 
   <div class="code-card"><div class="ci">#</div><div style="flex:1;min-width:0"><h3 id="codeTitle">Session code</h3><p id="codeText"></p><div class="code-note" id="codeNoteRow"><input id="codeInput" placeholder="Write the code here to keep it safe" autocomplete="off"><button type="button" id="codeSave">Save</button></div></div></div>
-  <div class="info-box">
+  <div class="info-box" id="infoBox">
     <h3>How this session works</h3>
-    <ul>
+    <ul id="infoList">
       <li>Watch the full session without skipping or leaving.</li>
       <li>Stay on this tab. Switching tabs pauses your progress.</li>
       <li>Logging in on another device ends this session.</li>
@@ -535,17 +585,15 @@ html.theming *,html.theming *::before,html.theming *::after{transition:backgroun
 <div class="toast-stack" id="toastStack"></div>
 
 <script>
-
 const API_URL = "https://script.google.com/macros/s/AKfycbw79wnaUmMkr4DIHjbInzMTYHvqp5CcPIXrRukvA1kAD2bFgjq9NmDtvqDNvxsE_DrAeg/exec";
+const VIDEO_API_URL = "https://script.google.com/macros/s/AKfycbyBGzC3nQkOp6eTtBqHU0bTW6tx9-BBeaqLslDdfunccXXanSaAkebcU-cJMNzp6us-Cg/exec";
 
-// STAGGERED ACCESS WINDOWS
 const SESSION_CONFIG = {
   1: { name: "Foundation Session", start: 13, end: 16, timeStr: "01:00 PM – 04:00 PM", progress: "33%", streamKey: "day1_v2", baseViewers: 52, maxViewers: 86 },
   2: { name: "Clarification Session", start: 14, end: 17, timeStr: "02:00 PM – 05:00 PM", progress: "66%", streamKey: "day2_v2", baseViewers: 36, maxViewers: 62 },
   3: { name: "Execution Session", start: 15, end: 18, timeStr: "03:00 PM – 06:00 PM", progress: "100%", streamKey: "day3_v2", baseViewers: 25, maxViewers: 46 }
 };
 
-// TESTING MODE: true = hour-based time-lock bypassed (video loads instantly after login). Set false for production.
 const TESTING_MODE = /[?&]test=1/.test(location.search);
 
 let activeSession = 1;
@@ -559,8 +607,15 @@ let heartbeatInterval = null;
 let isSessionCompleted = false;
 let finalCompletionDate = "";
 
-/* DYNAMIC DEVICE-ADAPTIVE THEME ENGINE (follows the system until the user picks manually) */
-const themeToggle = document.getElementById("themeToggle");
+/* TASK PIPELINE STATE */
+let portalMode = "SESSION"; // "SESSION" | "TASKS"
+let videoMapCache = null;
+let allTasksList = [];
+let completedTaskIds = [];
+let activeTask = null;
+let taskSaving = false;
+
+/* THEME ENGINE */
 const systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 let savedTheme = null;
 try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
@@ -598,7 +653,6 @@ function switchTheme(ev) {
 }
 themeBtns.forEach(b => b.addEventListener("click", switchTheme));
 
-// Focus identifier on desktop only (no keyboard pop-up on phones); Enter submits
 window.addEventListener("DOMContentLoaded", () => {
   const idInput = document.getElementById("authIdentifier");
   if (idInput && window.matchMedia("(pointer: fine)").matches) setTimeout(() => idInput.focus(), 300);
@@ -607,20 +661,14 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* TOGGLE PASSCODE VIEW / HIDE */
 function togglePasscodeVisibilityField() {
   const passInput = document.getElementById("authPasscode");
   const toggleBtn = document.getElementById("togglePassBtn");
   if (!passInput) return;
-
   if (passInput.type === "password") {
-    passInput.type = "text";
-    toggleBtn.innerText = "Hide";
-    toggleBtn.title = "Hide Passcode";
+    passInput.type = "text"; toggleBtn.innerText = "Hide"; toggleBtn.title = "Hide Passcode";
   } else {
-    passInput.type = "password";
-    toggleBtn.innerText = "Show";
-    toggleBtn.title = "Show Passcode";
+    passInput.type = "password"; toggleBtn.innerText = "Show"; toggleBtn.title = "Show Passcode";
   }
 }
 
@@ -642,10 +690,8 @@ function togglePasscodeVisibility() {
 async function verifyCandidateAuthentication() {
   const identifier = document.getElementById("authIdentifier").value.trim();
   const requestedSession = parseInt(document.getElementById("authSessionChoice").value, 10);
-  
   const rawPasscode = document.getElementById("authPasscode").value;
   const passcode = rawPasscode ? rawPasscode.replace(/\s+/g, "").toLowerCase() : "";
-  
   const errorElement = document.getElementById("authError");
   const submitBtn = document.getElementById("authSubmitBtn");
 
@@ -676,32 +722,40 @@ async function verifyCandidateAuthentication() {
     if (result.success) {
       currentCandidate = result.candidate;
       activeSession = result.unlockedSession;
-      document.title = "Day " + activeSession + " · " + ({1:"Foundation",2:"Clarification",3:"Execution"}[activeSession]||"Session") + " · TARA Learning Hub";
       requiredSeconds = result.requiredSeconds || 3352;
       currentSessionToken = result.sessionToken;
-      
+      allTasksList = Array.isArray(result.tasks) ? result.tasks : [];
+      completedTaskIds = Array.isArray(result.completedTasks) ? result.completedTasks : [];
+      portalMode = result.openMode === "TASKS" ? "TASKS" : "SESSION";
+
       document.getElementById("hudCandidateName").innerText = currentCandidate.name;
       document.getElementById("lockWelcome").innerText = `Signed in as ${currentCandidate.name}`;
       document.querySelectorAll(".step").forEach((el, i) => { el.classList.toggle("on", i < activeSession); el.classList.toggle("cur", i === activeSession - 1); });
-      document.querySelector(".brand").innerText = SESSION_CONFIG[activeSession].name;
-      document.getElementById("headerModuleTag").innerText = `Professional Development Program • Day ${activeSession} of 3`;
-      document.getElementById("progressModuleTitle").innerHTML = `<b>Core Onboarding Phase • Module ${activeSession}</b>`;
-      document.getElementById("progressPercent").innerHTML = `<b>${SESSION_CONFIG[activeSession].progress} Progress</b>`;
-      document.getElementById("progressFillBar").style.width = SESSION_CONFIG[activeSession].progress;
-      document.getElementById("lockTimeWindow").innerText = `Access Timing: ${SESSION_CONFIG[activeSession].timeStr}`;
-      
+
       const ao = document.getElementById("authOverlay");
       ao.classList.add("leaving");
       setTimeout(() => { ao.style.display = "none"; }, 450);
-      
-      evaluateTimeLockEngine();
+
       startHeartbeatCheck();
       enableReloadProtection();
       armBackGuard();
-      updateViewers();
+
+      if (portalMode === "TASKS") {
+        enterTaskWorkspace(activeSession);
+      } else {
+        setupSessionHeaders();
+        evaluateTimeLockEngine();
+        updateViewers();
+      }
     } else {
       errorElement.innerText = result.message || "Access denied. Candidate identity not found.";
       errorElement.style.display = "block";
+      if (result.pendingTasksRedirect && result.pendingAfterSession) {
+        const targetDay = String(result.pendingAfterSession);
+        document.querySelectorAll(".day-opt").forEach(x => x.classList.toggle("sel", x.dataset.d === targetDay));
+        document.getElementById("authSessionChoice").value = targetDay;
+        togglePasscodeVisibility();
+      }
     }
   } catch (err) {
     errorElement.innerText = "Server connectivity failure. Please re-authenticate.";
@@ -712,9 +766,19 @@ async function verifyCandidateAuthentication() {
   }
 }
 
+function setupSessionHeaders() {
+  document.title = "Day " + activeSession + " · " + ({1:"Foundation",2:"Clarification",3:"Execution"}[activeSession]||"Session") + " · TARA Learning Hub";
+  document.querySelector(".brand").innerText = SESSION_CONFIG[activeSession].name;
+  document.getElementById("headerModuleTag").innerText = `Induction Program · Day ${activeSession} of 3`;
+  document.getElementById("progressModuleTitle").innerHTML = `<b>Core Onboarding Phase · Module ${activeSession}</b>`;
+  document.getElementById("progressPercent").innerHTML = `<b>${SESSION_CONFIG[activeSession].progress} Progress</b>`;
+  document.getElementById("progressFillBar").style.width = SESSION_CONFIG[activeSession].progress;
+  document.getElementById("lockTimeWindow").innerText = `Access Timing: ${SESSION_CONFIG[activeSession].timeStr}`;
+}
+
 /* PRODUCTION TIMELOCK ENGINE */
 function evaluateTimeLockEngine() {
-  if (!currentCandidate) return;
+  if (!currentCandidate || portalMode === "TASKS") return;
   const g = id => document.getElementById(id);
   const cfg = SESSION_CONFIG[activeSession];
   const now = new Date();
@@ -722,7 +786,6 @@ function evaluateTimeLockEngine() {
   const fmt = h => `${h > 12 ? h - 12 : h}:00 ${h >= 12 ? "PM" : "AM"}`;
   const startAt = at(cfg.start), endAt = at(cfg.end);
   const inWindow = now >= startAt && now < endAt;
-  // Anyone already watching is never thrown out when the window closes; they finish their session.
   const keepOpen = TESTING_MODE || inWindow || (scriptStarted && !isSessionCompleted) || isSessionCompleted;
 
   if (keepOpen) {
@@ -766,27 +829,244 @@ function evaluateTimeLockEngine() {
   }
 }
 
+/* =========================================================
+   AUTO-PIPELINE TASKS ENGINE (Strict + Tutorial Modes)
+   ========================================================= */
+function getTasksForSession(sessionNum) {
+  return allTasksList.filter(t => t.afterSession === sessionNum);
+}
+
+function enterTaskWorkspace(sessionNum) {
+  portalMode = "TASKS";
+  activeSession = sessionNum;
+  isSessionCompleted = false;
+  document.body.classList.remove("locked");
+  document.body.classList.add("mode-tasks");
+  document.getElementById("lockScreen").style.display = "none";
+  document.getElementById("viewerBtn").style.display = "none";
+  document.getElementById("recBadge").style.display = "none";
+  document.getElementById("statAttendeeBox").style.display = "none";
+  document.getElementById("taskBanner").classList.add("show");
+  document.getElementById("taskPanel").classList.add("show");
+
+  document.getElementById("infoBox").innerHTML = `
+    <h3>How these tasks work</h3>
+    <ul>
+      <li><b>Mandatory Modules:</b> Watch without skipping. Switching tabs pauses progress, and presence checks must be confirmed.</li>
+      <li><b>Tutorial Guides:</b> You can pause, rewind, adjust playback speed, and re-watch anytime while setting up your ID or tools.</li>
+      <li>All Day ${sessionNum} tasks must be completed before joining Day ${sessionNum + 1}.</li>
+    </ul>
+  `;
+
+  const dayTasks = getTasksForSession(sessionNum);
+  if (!dayTasks.length) {
+    showAllTasksFinishedState(sessionNum);
+    return;
+  }
+
+  renderTaskList(sessionNum);
+  const firstPending = dayTasks.find(t => !completedTaskIds.includes(t.id));
+  if (firstPending) {
+    startTask(firstPending);
+  } else {
+    showAllTasksFinishedState(sessionNum);
+  }
+}
+
+function renderTaskList(sessionNum) {
+  const dayTasks = getTasksForSession(sessionNum);
+  const doneCount = dayTasks.filter(t => completedTaskIds.includes(t.id)).length;
+  const pct = dayTasks.length ? Math.round((doneCount / dayTasks.length) * 100) : 100;
+
+  document.getElementById("taskBannerTitle").innerText = `Day ${sessionNum} Action Tasks`;
+  document.getElementById("taskBannerPill").innerText = `${doneCount} / ${dayTasks.length} Done`;
+  document.getElementById("taskPanelHead").innerText = `Day ${sessionNum} Task Queue`;
+  document.getElementById("taskPanelCount").innerText = `${doneCount}/${dayTasks.length}`;
+  document.getElementById("progressModuleTitle").innerHTML = `<b>Day ${sessionNum} Task Progress · ${doneCount} of ${dayTasks.length} Completed</b>`;
+  document.getElementById("progressPercent").innerHTML = `<b>${pct}%</b>`;
+  document.getElementById("progressFillBar").style.width = `${pct}%`;
+
+  const listEl = document.getElementById("taskList");
+  listEl.innerHTML = "";
+
+  let unlockedNext = true;
+  dayTasks.forEach((task, idx) => {
+    const isDone = completedTaskIds.includes(task.id);
+    const isCurrent = activeTask && activeTask.id === task.id;
+    const isTutorial = task.mode === "Tutorial";
+    const canOpen = isDone || unlockedNext;
+    if (!isDone) unlockedNext = false;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "t-item" + (isDone ? " done" : "") + (isCurrent ? " cur" : "") + (!canOpen ? " locked" : "");
+    btn.disabled = !canOpen;
+
+    const mins = Math.max(1, Math.round(task.durationSec / 60));
+    const badgeHtml = isTutorial
+      ? `<span class="t-tag tut">Tutorial · Rewatchable</span>`
+      : `<span class="t-tag">Mandatory · ${mins}m</span>`;
+    const statusIcon = isDone ? "✅" : (isCurrent ? "▶️" : (canOpen ? "🔓" : "🔒"));
+
+    btn.innerHTML = `
+      <div class="t-num">${isDone ? "✓" : idx + 1}</div>
+      <div class="t-info">
+        <div class="t-title">${escapeHtml(task.title)}</div>
+        <div class="t-meta">${badgeHtml}<span>${mins} min</span></div>
+      </div>
+      <div class="t-st">${statusIcon}</div>
+    `;
+    if (canOpen) {
+      btn.onclick = () => startTask(task);
+    }
+    listEl.appendChild(btn);
+  });
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function startTask(task) {
+  activeTask = task;
+  isSessionCompleted = false;
+  videoEnded = false;
+  secondsWatched = 0;
+  videoDuration = 0;
+  requiredSeconds = task.durationSec || 600;
+  presence.pts = null;
+  presence.i = 0;
+  presenceCleanup();
+  hideTap();
+
+  const isTutorial = task.mode === "Tutorial";
+  const alreadyDone = completedTaskIds.includes(task.id);
+
+  document.title = `${task.title} · TARA Learning Hub`;
+  document.querySelector(".brand").innerText = task.title;
+  document.getElementById("headerModuleTag").innerText = `Day ${activeSession} Task · ${isTutorial ? "Tutorial Guide (Controls Enabled)" : "Mandatory Module"}`;
+  document.getElementById("liveStatus").innerText = isTutorial ? "Tutorial Mode · Re-watch & Follow Along" : "Mandatory Module · Anti-Skip Active";
+  document.getElementById("statusDot").style.background = isTutorial ? "#0EA5A4" : "#2F54EB";
+  document.getElementById("topCountdown").textContent = isTutorial
+    ? "Pause, rewind, or change speed anytime while setting up your ID."
+    : `Required watch time: ${formatSecs(requiredSeconds)}`;
+  document.getElementById("videoHud").textContent = isTutorial ? "● TUTORIAL · CONTROLS ON" : "● MANDATORY · HD";
+  document.getElementById("statClockLabel").innerText = isTutorial ? "Playback mode" : "Watched";
+  document.getElementById("statAttLabel").innerText = isTutorial ? "Access" : "Attention";
+  document.getElementById("trainingStatus").innerText = alreadyDone ? "Completed" : "In Progress";
+
+  renderTaskList(activeSession);
+  loadSecureBunnyStream(task.videoKey, isTutorial);
+  initWatchTracker();
+}
+
+function showAllTasksFinishedState(sessionNum) {
+  activeTask = null;
+  isSessionCompleted = true;
+  clearInterval(watchTimerInterval);
+  presenceCleanup();
+  hideTap();
+
+  const nextDay = sessionNum + 1;
+  document.querySelector(".brand").innerText = `Day ${sessionNum} Tasks Completed`;
+  document.getElementById("headerModuleTag").innerText = `Ready for Day ${nextDay}`;
+  document.getElementById("liveStatus").innerText = `All Day ${sessionNum} Tasks Completed`;
+  document.getElementById("statusDot").style.background = "#16A34A";
+  document.getElementById("topCountdown").textContent = `You can re-watch any Tutorial video from the right list anytime.`;
+
+  const doneCard = document.getElementById("taskDoneCard");
+  document.getElementById("taskDoneTitle").innerText = `All Day ${sessionNum} Tasks Completed!`;
+  document.getElementById("taskDoneDesc").innerText = nextDay <= 3
+    ? `Your progress is saved. Day ${nextDay} (${SESSION_CONFIG[nextDay].name}) opens tomorrow during ${SESSION_CONFIG[nextDay].timeStr} using your session passcode.`
+    : `All induction tasks are complete!`;
+  const nextBtn = document.getElementById("taskDoneNextBtn");
+  nextBtn.innerText = nextDay <= 3 ? `Go to Day ${nextDay} Login` : "Done";
+  nextBtn.onclick = () => {
+    disableReloadProtection();
+    window.location.reload();
+  };
+  doneCard.classList.add("show");
+
+  const mainBtn = document.getElementById("completeSessionBtn");
+  mainBtn.disabled = false;
+  mainBtn.classList.add("active-ready");
+  mainBtn.innerText = nextDay <= 3 ? `All Tasks Done · Proceed to Day ${nextDay}` : `All Tasks Completed`;
+  mainBtn.onclick = () => {
+    disableReloadProtection();
+    window.location.reload();
+  };
+}
+
+async function completeCurrentTask(isManualTutorialClick) {
+  if (!currentCandidate || !activeTask || taskSaving) return;
+  const task = activeTask;
+  if (completedTaskIds.includes(task.id)) {
+    advanceAfterTask(task);
+    return;
+  }
+
+  taskSaving = true;
+  const btn = document.getElementById("completeSessionBtn");
+  btn.disabled = true;
+  btn.innerText = "Saving task progress…";
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        action: "COMPLETE_TASK",
+        identifier: currentCandidate.email || currentCandidate.phone,
+        taskId: task.id
+      })
+    });
+    const result = await res.json();
+    if (result.success) {
+      completedTaskIds = Array.isArray(result.completedTasks) ? result.completedTasks : [...completedTaskIds, task.id];
+      showToast(`✅ Completed: ${task.title}`);
+      advanceAfterTask(task);
+    } else {
+      showToast(result.message || "Could not save progress. Retrying…");
+      btn.disabled = false;
+    }
+  } catch (e) {
+    console.error(e);
+    showToast("Network error while saving task.");
+    btn.disabled = false;
+  } finally {
+    taskSaving = false;
+  }
+}
+
+function advanceAfterTask(finishedTask) {
+  renderTaskList(activeSession);
+  const dayTasks = getTasksForSession(activeSession);
+  const nextTask = dayTasks.find(t => !completedTaskIds.includes(t.id));
+  if (nextTask) {
+    startTask(nextTask);
+  } else {
+    showAllTasksFinishedState(activeSession);
+  }
+}
+
 /* RELOAD & TAB-CLOSE PROTECTION */
-function enableReloadProtection() {
-  window.addEventListener("beforeunload", handlePageUnload);
-}
-
-function disableReloadProtection() {
-  window.removeEventListener("beforeunload", handlePageUnload);
-}
-
+function enableReloadProtection() { window.addEventListener("beforeunload", handlePageUnload); }
+function disableReloadProtection() { window.removeEventListener("beforeunload", handlePageUnload); }
 function handlePageUnload(e) {
-  if (currentCandidate && !isSessionCompleted) {
+  if (currentCandidate && !isSessionCompleted && !(portalMode === "TASKS" && activeTask && activeTask.mode === "Tutorial")) {
     e.preventDefault();
     e.returnValue = "Warning: Training stream is active. Reloading will reset progress.";
     return e.returnValue;
   }
 }
 
-/* WATCH TRACKER: counts only while the video is really playing, the tab is visible and no presence check is open */
+/* WATCH TRACKER */
 let bp = null, bPlaying = false, videoDuration = 0, idleSecs = 0, resumeOnShow = false, counting = false;
 const PC_SECS = 20;
 const presence = { pts: null, i: 0, active: false, deadline: 0, timer: null, vib: null, reFs: false };
+
+function isTutorialTask() {
+  return portalMode === "TASKS" && activeTask && activeTask.mode === "Tutorial";
+}
 
 function ytState() { try { return yt && yt.getPlayerState ? yt.getPlayerState() : -1; } catch (e) { return -1; } }
 function isPlaying() { return yt ? ytState() === 1 : (bp ? bPlaying : false); }
@@ -802,23 +1082,23 @@ function readDuration() {
   } catch (e) {}
 }
 
-/* 2 / 3 / 4 random check points (in watch seconds), one per equal slice so they never bunch up */
 function genPresencePoints() {
   const span = Math.min(requiredSeconds, videoDuration > 0 ? videoDuration : requiredSeconds);
-  const n = span < 300 ? 2 : span <= 900 ? 3 : 4;
-  const lo = Math.min(20, span * 0.1), hi = span * 0.92, seg = (hi - lo) / n;
-  presence.pts = Array.from({ length: n }, (_, k) => Math.round(lo + seg * k + seg * rand(0.15, 0.85)));
+  const n = span < 300 ? 1 : span <= 900 ? 2 : 3;
+  const lo = Math.min(20, span * 0.15), hi = span * 0.90, seg = (hi - lo) / n;
+  presence.pts = Array.from({ length: n }, (_, k) => Math.round(lo + seg * k + seg * rand(0.2, 0.8)));
   presence.i = 0;
 }
 
 function showTap(label) {
+  if (isTutorialTask()) return;
   const b = document.getElementById("tapPlay");
   b.textContent = label || "▶ Tap to play"; b.classList.add("show");
 }
 function hideTap() { document.getElementById("tapPlay").classList.remove("show"); }
 document.getElementById("tapPlay").onclick = () => {
   hideTap(); idleSecs = 0;
-  if (videoEnded && !isSessionCompleted) { videoEnded = false; vpSeek0(); }   // replay, watch time is kept
+  if (videoEnded && !isSessionCompleted) { videoEnded = false; vpSeek0(); }
   vpPlay();
 };
 
@@ -832,6 +1112,10 @@ function initWatchTracker() {
 
 function watchTick() {
   if (isSessionCompleted) return;
+  if (isTutorialTask()) {
+    updateWatchTimerUI();
+    return;
+  }
   readDuration();
   if (bp && !yt) { try { bp.getPaused(p => { bPlaying = !p && !videoEnded; }); } catch (e) {} }
   const visible = !document.hidden;
@@ -852,38 +1136,48 @@ function watchTick() {
       if (videoEnded) {
         if (secondsWatched < requiredSeconds) showTap("↻ Watch again");
       } else if (!playing && !isBuffering()) {
-        if (++idleSecs >= 3) showTap("▶ Tap to play");   // paused for more than 3 seconds
+        if (++idleSecs >= 3) showTap("▶ Tap to play");
       } else idleSecs = 0;
     }
   }
   tryCompleteSession();
 }
 
-/* completion needs BOTH: video "ended" event and full watch time */
 function tryCompleteSession() {
   if (isSessionCompleted) return;
+  if (portalMode === "TASKS" && activeTask) {
+    if (videoEnded && secondsWatched >= requiredSeconds) {
+      presenceCleanup(); hideTap();
+      completeCurrentTask(false);
+    }
+    return;
+  }
   if (videoEnded && secondsWatched >= requiredSeconds) {
     presenceCleanup(); hideTap();
     unlockAndAutoCompleteSession();
   }
 }
+
 function onVideoEnded() {
   videoEnded = true; bPlaying = false; idleSecs = 0;
   tryCompleteSession();
-  if (!isSessionCompleted) { updateWatchTimerUI(); if (!document.hidden && secondsWatched < requiredSeconds) showTap("↻ Watch again"); }
+  if (!isSessionCompleted) {
+    updateWatchTimerUI();
+    if (!document.hidden && secondsWatched < requiredSeconds && !isTutorialTask()) showTap("↻ Watch again");
+  }
 }
 function onPlayState() { if (isPlaying()) { idleSecs = 0; hideTap(); } updateWatchTimerUI(); }
 
-/* ---- presence check ("Still with us?") ---- */
+/* PRESENCE CHECK */
 function startPresenceCheck() {
-  if (presence.active || isSessionCompleted) return;
+  if (presence.active || isSessionCompleted || isTutorialTask()) return;
   presence.active = true; presence.deadline = Date.now() + PC_SECS * 1000;
   vpPause();
   const modal = document.getElementById("presenceModal");
   const fe = document.fullscreenElement || document.webkitFullscreenElement;
   presence.reFs = false;
   let host = document.body;
-  if (fe && fe !== vCard) {                      // player's own (Bunny iframe) fullscreen hides our popup: leave it, come back after
+  if (fe && fe !== vCard) {
     presence.reFs = true;
     try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
   } else if (fe === vCard || vCard.classList.contains("pseudo")) host = vCard;
@@ -916,7 +1210,7 @@ document.getElementById("pcYes").onclick = () => {
   const re = presence.reFs;
   presenceCleanup();
   presence.i++; idleSecs = 0;
-  if (re) enterFs();                              // click is a user gesture, so fullscreen is allowed again
+  if (re) enterFs();
   if (document.hidden) resumeOnShow = true; else vpPlay();
 };
 function presenceMissed() {
@@ -924,7 +1218,6 @@ function presenceMissed() {
   showToast("Presence check missed. The video restarts from the beginning.");
   restartVideo();
 }
-/* full restart: watch time 0, new random points. Chat / participants keep running untouched. */
 function restartVideo() {
   secondsWatched = 0; videoEnded = false; idleSecs = 0;
   presence.pts = null; presence.i = 0;
@@ -933,9 +1226,8 @@ function restartVideo() {
   if (document.hidden) resumeOnShow = true; else vpPlay();
 }
 
-/* tab hidden -> pause, back -> resume (only if it was playing) */
 document.addEventListener("visibilitychange", () => {
-  if (!currentCandidate || isSessionCompleted) return;
+  if (!currentCandidate || isSessionCompleted || isTutorialTask()) return;
   if (document.hidden) {
     if (isPlaying()) { resumeOnShow = true; vpPause(); }
   } else if (resumeOnShow) {
@@ -948,7 +1240,7 @@ document.addEventListener("visibilitychange", () => {
 function startHeartbeatCheck() {
   if (heartbeatInterval) clearInterval(heartbeatInterval);
   heartbeatInterval = setInterval(async () => {
-    if (!currentCandidate || !currentSessionToken || isSessionCompleted) return;
+    if (!currentCandidate || !currentSessionToken) return;
     try {
       const res = await fetch(API_URL, {
         method: "POST",
@@ -981,8 +1273,53 @@ function updateWatchTimerUI() {
   const timerElement = document.getElementById("hudWatchTimer");
   const btn = document.getElementById("completeSessionBtn");
   const alertBadge = document.getElementById("retentionBadge");
-  const remaining = Math.max(0, requiredSeconds - secondsWatched);
   const clockEl = document.getElementById("hudStreamClock");
+
+  if (portalMode === "TASKS" && activeTask) {
+    alertBadge.style.display = "none";
+    const alreadyDone = completedTaskIds.includes(activeTask.id);
+    if (isTutorialTask()) {
+      if (clockEl) clockEl.innerText = "Free Seek";
+      timerElement.innerText = alreadyDone ? "Completed · Re-watching" : "Tutorial Guide Active";
+      timerElement.style.color = "#0EA5A4";
+      btn.disabled = false;
+      btn.classList.add("active-ready");
+      btn.innerText = alreadyDone ? "Next Task ➔" : "Mark Task Done & Continue ➔";
+      return;
+    }
+
+    const rem = Math.max(0, requiredSeconds - secondsWatched);
+    if (clockEl) clockEl.innerText = `${formatSecs(secondsWatched)} / ${formatSecs(requiredSeconds)}`;
+    const live = typeof counting !== "undefined" && counting;
+
+    if (alreadyDone) {
+      timerElement.innerText = "Task Completed";
+      timerElement.style.color = "#10b981";
+      btn.disabled = false;
+      btn.classList.add("active-ready");
+      btn.innerText = "Continue to Next Task ➔";
+      return;
+    }
+
+    if (rem > 0 || !videoEnded) {
+      timerElement.innerText = rem <= 0
+        ? "Almost done: let the video finish"
+        : (live ? `Watching · ${formatSecs(rem)} left` : "Paused · watch time paused");
+      timerElement.style.color = live ? "#10b981" : "#f59e0b";
+      btn.disabled = true;
+      btn.classList.remove("active-ready");
+      btn.innerText = rem <= 0 ? "Let the video play to the end" : `Task in Progress (${formatSecs(rem)} remaining)`;
+    } else {
+      timerElement.innerText = "Task Verified";
+      timerElement.style.color = "#10b981";
+      btn.disabled = false;
+      btn.classList.add("active-ready");
+      btn.innerText = "Complete Task & Continue ➔";
+    }
+    return;
+  }
+
+  const remaining = Math.max(0, requiredSeconds - secondsWatched);
   if (clockEl) clockEl.innerText = formatSecs(secondsWatched);
 
   if (remaining > 0 && remaining <= 900) {
@@ -1013,12 +1350,7 @@ function updateWatchTimerUI() {
     timerElement.style.color = "#10b981";
     btn.disabled = false;
     btn.classList.add("active-ready");
-    
-    if (activeSession === 3) {
-      btn.innerText = `View / Download Clearance Certificate`;
-    } else {
-      btn.innerText = `Mark Session Completed & Log Attendance`;
-    }
+    btn.innerText = activeSession === 3 ? `View / Download Clearance Certificate` : `Mark Session Completed & Log Attendance`;
   }
 }
 
@@ -1034,7 +1366,6 @@ function unlockAndAutoCompleteSession() {
 
 async function markCurrentSessionCompleted(isManualClick) {
   if (!currentCandidate) return;
-
   const btn = document.getElementById("completeSessionBtn");
 
   try {
@@ -1050,15 +1381,20 @@ async function markCurrentSessionCompleted(isManualClick) {
     const result = await res.json();
     if (result.success) {
       finalCompletionDate = result.completionDate || new Date().toISOString().split("T")[0];
-      if (activeSession === 3) {
+      const dayTasks = getTasksForSession(activeSession);
+      const hasPending = result.hasPendingTasks || dayTasks.some(t => !completedTaskIds.includes(t.id));
+
+      if (activeSession === 3 && !hasPending) {
         btn.disabled = false;
         btn.classList.add("active-ready");
         btn.innerText = `View / Download Clearance Certificate`;
         document.getElementById("certCandidateName").innerText = currentCandidate.name;
         document.getElementById("certDate").innerText = finalCompletionDate || new Date().toLocaleDateString();
         document.getElementById("certOverlay").style.display = "flex";
+      } else if (hasPending) {
+        showToast(`✅ Day ${activeSession} Session Completed! Starting your Day ${activeSession} tasks…`);
+        setTimeout(() => enterTaskWorkspace(activeSession), 1200);
       } else if (isManualClick) {
-        const nextCfg = SESSION_CONFIG[activeSession + 1] || SESSION_CONFIG[1];
         alert(`Congratulations ${currentCandidate.name}! Module ${activeSession} logged successfully.\n\nYour coordinator will share your next session details.`);
         window.location.reload();
       }
@@ -1069,6 +1405,10 @@ async function markCurrentSessionCompleted(isManualClick) {
 }
 
 function handleSessionActionButtonClick() {
+  if (portalMode === "TASKS") {
+    if (activeTask) completeCurrentTask(true);
+    return;
+  }
   if (activeSession === 3) {
     document.getElementById("certCandidateName").innerText = currentCandidate.name;
     document.getElementById("certDate").innerText = finalCompletionDate || new Date().toLocaleDateString();
@@ -1078,33 +1418,32 @@ function handleSessionActionButtonClick() {
   }
 }
 
-function closeCertModal() {
-  document.getElementById("certOverlay").style.display = "none";
-}
+function closeCertModal() { document.getElementById("certOverlay").style.display = "none"; }
 
-function loadSecureBunnyStream(streamKey) {
+function loadSecureBunnyStream(streamKey, allowControls) {
   isVideoLoaded = true;
-  fetch("https://script.google.com/macros/s/AKfycbyBGzC3nQkOp6eTtBqHU0bTW6tx9-BBeaqLslDdfunccXXanSaAkebcU-cJMNzp6us-Cg/exec")
-  .then(r => r.json())
-  .then(data => {
-    mountStream(data[streamKey]);
-  })
-  .catch(err => {
-    console.error(err);
-    setTimeout(() => { isVideoLoaded = false; }, 5000);
-  });
+  if (videoMapCache && videoMapCache[streamKey]) {
+    mountStream(videoMapCache[streamKey], allowControls);
+    return;
+  }
+  fetch(VIDEO_API_URL)
+    .then(r => r.json())
+    .then(data => {
+      videoMapCache = data || {};
+      mountStream(videoMapCache[streamKey], allowControls);
+    })
+    .catch(err => {
+      console.error(err);
+      setTimeout(() => { isVideoLoaded = false; }, 5000);
+    });
 }
 
 function manageFullscreenOrientation() {
   const isFullscreen = !!(document.fullscreenElement || document.webkitFullscreenElement);
   if (isFullscreen) {
-    if (screen.orientation && screen.orientation.lock) {
-      screen.orientation.lock('landscape').catch(() => {});
-    }
+    if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
   } else {
-    if (screen.orientation && screen.orientation.unlock) {
-      screen.orientation.unlock();
-    }
+    if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
   }
 }
 document.addEventListener('fullscreenchange', manageFullscreenOrientation);
@@ -1113,6 +1452,7 @@ document.addEventListener('webkitfullscreenchange', manageFullscreenOrientation)
 /* REALISTIC STAGE & TIME-AWARE VIEWER ENGINE */
 var viewerNow = 0;
 function updateViewers(){
+  if (portalMode === "TASKS") return;
   try { renderCodeCard(); } catch (e) {}
   const cfg = SESSION_CONFIG[activeSession] || SESSION_CONFIG[1];
   const mins = vNow / 60;
@@ -1135,17 +1475,15 @@ function updateViewers(){
 /* BOARDROOM EXPERIENCE: ROSTER, GALLERY, CHAT, SESSION-SPECIFIC HOST SCRIPT */
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-const GALLERY_SHOWN = 7; // host + you + 5 participants
+const GALLERY_SHOWN = 7;
 
 const FIRST = ["Pooja","Rohan","Neha","Amit","Sneha","Vikram","Anjali","Karan","Priya","Rahul","Deepak","Kavita","Suresh","Manish","Ritu","Aakash","Shweta","Nikhil","Divya","Sachin","Megha","Harsh","Komal","Yash","Isha","Mohit","Payal","Ankit","Riya","Gaurav","Sonam","Tushar","Nisha","Vivek","Simran","Ashish","Preeti","Lokesh","Jyoti","Pankaj"];
 const LAST = ["Sharma","Verma","Malviya","Mishra","Patel","Tiwari","Rathore","Jain","Dubey","Khare","Yadav","Chouhan","Solanki","Gupta","Joshi","Thakur","Patidar","Agrawal","Saxena","Pandey","Rajput","Bhatt","Soni","Dwivedi","Nagar","Jaiswal","Sisodiya","Kushwaha"];
-const CITIES = ["Mumbai","Pune","Delhi","Noida","Gurugram","Jaipur","Lucknow","Kanpur","Patna","Ranchi","Kolkata","Bhubaneswar","Hyderabad","Bengaluru","Chennai","Coimbatore","Kochi","Ahmedabad","Surat","Vadodara","Chandigarh","Ludhiana","Dehradun","Nagpur","Bhopal","Indore","Raipur","Guwahati","Visakhapatnam","Mysuru"];
 const GRADS = ["#2563eb,#4f46e5","#ec4899,#be185d","#f59e0b,#d97706","#8b5cf6,#6d28d9","#06b6d4,#0e7490","#10b981,#047857","#ef4444,#b91c1c","#0ea5e9,#1d4ed8"];
 
 let roster = [], hostPresent = false, boardroomStarted = false, scriptStarted = false, videoEnded = false, lastSender = "";
 
 const DEVICES = ["iPhone", "Galaxy M32", "Redmi Note 11", "vivo Y21", "OPPO A57", "realme 9", "Guest"];
-/* one display name per person, used identically in chat, gallery and participants list (mixed styles like a real open webinar) */
 function dispName(f, l) {
   const r = Math.random();
   if (r < .30) return `${f} ${l}`;
@@ -1207,7 +1545,6 @@ function renderGallery(newest) {
   });
   updateViewers();
 }
-function refreshMeTile() { renderGallery(); }
 
 function addChatMessage(m) {
   if (typeof chatUnreadTick === "function") chatUnreadTick(m);
@@ -1256,7 +1593,7 @@ document.getElementById("chatInput").addEventListener("keydown", e => {
   if (e.key === "Enter") { e.preventDefault(); sendChatMessage(); }
 });
 
-/* LIVE CHAT ENGINE: no fixed script. Each person has a typing style, topics are weighted, and timing is irregular. */
+/* LIVE CHAT ENGINE */
 const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
 const usedLines = new Set();
 function fresh(arr) {
@@ -1286,14 +1623,12 @@ function say(who, text, host, delay) {
 }
 const first = n => n.split(/[ ._]/)[0].replace(/^./, c => c.toUpperCase());
 const GREET = ["hi", "hii", "hello", "hello everyone", "good afternoon", "good afternoon sir", "hi all", "hey", "hiii", "namaste", "hello sir", "hi sir", "hii everyone", "joined", "hi, joined from mobile", "good afternoon everyone"];
-const PRE = ["audio aa rahi hai?", "sir kab start honge", "anyone here?", "koi hai?", "waiting for host", "host abhi aaye nahi?", "kitne baje start hoga", "link sahi hai na?", "screen black dikh rahi hai kisi ko?", "mai bhi abhi aaya", "sab yahi hai na?", "start hua kya?", "just joined, is it live?", "sound check, can anyone hear?", "laptop se join kiya hai"];
+const PRE = ["audio aa rahi hai?", "sir kab start honge", "anyone here?", "koi hai?", "waiting for host", "host abhi aaye nahi?", "kitne baje start hoga", "link sahi hai na?", "screen black dikh rahi hai kisi ko?", "mai bhi abhi aaya", "sab yahi hai na?", "start hua kya?", "just joined, is it live?", "sound check, can anyone hear?", "laptop se join kiya hai", "hello", "kya start ho gaya?", "mai mobile se hu", "video aa raha hai na sabko?", "pehli baar join kiya hai"];
 const PRE_REPLY = ["haan abhi nahi aaye", "bas aate honge", "wait karo thoda", "nahi abhi start nahi hua", "same, abhi wait kar raha hu", "yes live hai, host ka wait hai", "haan sab yahi hai"];
 const ACK = ["yes sir audio clear", "audio clear sir", "clear sir", "yes sir", "sound is fine", "audio theek hai sir", "loud and clear", "good afternoon sir", "yes visible", "voice aa rahi hai sir"];
-const MID = ["ok sir", "got it", "noted", "yes sir", "samajh aaya", "notes bana raha hu", "note kar liya", "achha, ye toh pata nahi tha", "makes sense", "ok understood", "haan sir", "right sir", "sahi hai", "ye part important hai na?", "sir ek baar repeat kar dijiye", "clear hai sir", "hmm ok", "theek hai", "ji sir", "yes yes", "ye wala slide notes me likh liya"];
+const MID = ["ok sir", "got it", "noted", "yes sir", "samajh aaya", "notes bana raha hu", "note kar liya", "achha, ye toh pata nahi tha", "makes sense", "ok understood", "haan sir", "right sir", "sahi hai", "ye part important hai na?", "sir ek baar repeat kar dijiye", "clear hai sir", "hmm ok", "theek hai", "ji sir", "yes yes", "ye wala slide notes me likh liya", "ok", "okk", "hmm", "yes", "acha", "👍", "haan samajh aaya", "thik hai", "ye notes me daal liya", "audio ok hai", "sahi bola sir", "ok noted sir"];
 const TECH = [["sir awaaz thodi cut ho rahi hai", "ab theek hai"], ["video lag kar raha hai kisi ka?", "ab chal raha hai smooth"], ["net slow hai mera, ruk ruk ke chal raha", "reconnect hua, ab ok hai"], ["sound low hai thoda", "volume badha diya, ab clear hai"]];
 const QA = [["sir ye sabke liye same hai ya alag alag?", "Good question. Treat it as the same for everyone for now. I will point out anything that differs."], ["sir thoda repeat kar denge please?", "Sure, let me go over that once more."], ["late join kiya, kuch miss hua kya?", "Not much, you can follow along from here."], ["sir attendance lag gayi na?", "Yes, attendance is recorded for everyone present."], ["kitna time lagega sir aaj?", "Around an hour in total."], ["sir code kab aayega?", "The session code appears in the session itself. Keep your notes ready."], ["sir ek doubt tha, baad me puch sakte hai?", "Yes, ask in the chat any time. I will pick it up."], ["sir kya ye sab yaad rakhna hai?", "Take notes on the key points. That is enough."]];
-MID.push("ok", "okk", "hmm", "yes", "acha", "👍", "haan samajh aaya", "thik hai", "ye notes me daal liya", "audio ok hai", "sahi bola sir", "ok noted sir");
-PRE.push("hello", "kya start ho gaya?", "mai mobile se hu", "video aa raha hai na sabko?", "pehli baar join kiya hai");
 const AFTER = ["same doubt sir", "thanks sir", "ok sir got it", "thank you sir", "mujhe bhi yehi puchna tha", "thanks, clear ho gaya"];
 const HOSTSAY = ["Please keep taking notes as we go.", "Post your questions in the chat, I will pick them up.", "Stay with the session, the code will appear here.", "Is everyone able to follow so far?", "Good, let's continue."];
 const WRAP = ["thank you sir", "thanks sir", "thank you so much sir", "helpful session sir", "code note kar liya sir", "good session sir", "dhanyawad sir", "thanks everyone", "bahut achha laga sir"];
@@ -1303,11 +1638,9 @@ const SESSION_SCRIPT = {
   3: { hostAt: 280, name: "Day 3: Execution Session, our final module", intro: "", pre: ["day 3 hai, last session na?"], say: ["execution plan clear hai sir", "final session hai na ye?", "plan note kar liya"], qa: [["sir iske baad aage kya hoga?", "Your coordinator will share the next steps once this program is complete."]], wrap: "Thank you everyone. That brings us to the end of the program." }
 };
 var wrapSaid = false;
-/* Chat clock: advances ONLY while the video is really playing, the tab is visible and no presence check is open.
-   Pause / buffering / tab switch / minimize / popup => chat and joins freeze too, so they never drift from the video. */
 var vNow = 0, vQueue = [];
 function later(fn, sec) { vQueue.push({ t: vNow + sec, fn: fn }); }
-function chatLive() { try { return isPlaying() && !document.hidden && !(presence && presence.active); } catch (e) { return false; } }
+function chatLive() { try { return portalMode === "SESSION" && isPlaying() && !document.hidden && !(presence && presence.active); } catch (e) { return false; } }
 setInterval(() => {
   if (!chatLive()) return;
   vNow += 0.25;
@@ -1322,10 +1655,8 @@ function runSessionScript() {
   scriptStarted = true;
   initWatchTracker();
   const sc = SESSION_SCRIPT[activeSession] || SESSION_SCRIPT[1];
-  // 1. Opening: a quick burst of greetings from different people
   const nG = 4 + Math.floor(Math.random() * 4);
   Array.from({ length: nG }, () => rand(1, 28)).sort((x, y) => x - y).forEach(t => say(pickPeer(), fresh(GREET), false, t));
-  // 2. Before the host: uneven chatter and small replies
   const nP = Math.min(8, Math.max(3, Math.floor(sc.hostAt / 22)));
   Array.from({ length: nP }, () => rand(20, sc.hostAt - 10)).sort((x, y) => x - y).forEach(t => {
     if (t < 25) return;
@@ -1352,7 +1683,7 @@ function chatLoop(sc) {
 }
 function chatEvent(sc) {
   const mins = vNow / 60;
-  if ((mins > 47 || videoEnded) && !wrapSaid) { wrapSaid = true; say("Lead Instructor", sc.wrap, true, 0);  }
+  if ((mins > 47 || videoEnded) && !wrapSaid) { wrapSaid = true; say("Lead Instructor", sc.wrap, true, 0); }
   if (wrapSaid) { if (Math.random() < .7) say(pickPeer(), fresh(WRAP), false, rand(1, 6)); return; }
   const r = Math.random();
   if (r < .42) { say(pickPeer(), fresh(MID.concat(sc.say)), false, 0); }
@@ -1382,7 +1713,6 @@ function showToast(text) {
   setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 450); }, 5000);
 }
 
-/* Participants join (toast + gallery + chat pool) and occasionally leave, so names keep changing */
 function scheduleRosterChurn(first) {
   later(() => {
     if (Math.random() < 0.3) removeRandomPerson();
@@ -1394,21 +1724,22 @@ function scheduleRosterChurn(first) {
 }
 
 function startBoardroomExperience() {
-  if (boardroomStarted) { return; }
+  if (boardroomStarted) return;
   boardroomStarted = true;
   renderGallery();
   scheduleRosterChurn(true);
 }
 
-/* AUTO-START STREAM (no play button) + RESUME-ON-PAUSE GUARD */
-function mountStream(html) {
+/* STREAM MOUNTER (Supports both Strict mode & Tutorial free-seek mode) */
+function mountStream(html, allowControls) {
   const box = document.getElementById("videoContainer");
+  bp = null; yt = null; bPlaying = false;
   if (!html) {
     box.innerHTML = "<div style='color:#fff;padding:40px 20px;text-align:center;font-weight:600;'>Stream unavailable. Please contact support.</div>";
     return;
   }
   const yid = ytId(html);
-  if (yid) { mountYT(yid, box); return; }
+  if (yid) { mountYT(yid, box, allowControls); return; }
   const tpl = document.createElement("template");
   tpl.innerHTML = html;
   const f = tpl.content.querySelector("iframe");
@@ -1423,7 +1754,7 @@ function mountStream(html) {
   box.innerHTML = "";
   box.appendChild(tpl.content);
   if (f) attachAutoplayGuard(f);
-  runSessionScript();
+  if (portalMode === "SESSION") runSessionScript();
 }
 
 function attachAutoplayGuard(iframe) {
@@ -1440,7 +1771,6 @@ function attachAutoplayGuard(iframe) {
         });
       }, 2500);
     });
-    // No auto-resume on pause: the learner must press play (LMS behaviour)
     player.on("play", () => { bPlaying = true; onPlayState(); });
     player.on("pause", () => { bPlaying = false; onPlayState(); });
     player.on("timeupdate", d => { if (d && d.duration > 0) videoDuration = d.duration; });
@@ -1448,7 +1778,6 @@ function attachAutoplayGuard(iframe) {
   } catch (e) { console.error(e); }
 }
 
-/* ===== YouTube support ===== */
 let yt = null;
 const ytId = u => {
   const m = String(u).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
@@ -1469,27 +1798,29 @@ function showYtUnmute() {
   b.style.display = "block";
   b.onclick = () => { try { yt.unMute(); } catch (e) {} b.style.display = "none"; };
 }
-function mountYT(id, box) {
-  box.innerHTML = '<div id="ytp"></div><div class="yshield"></div>';
+function mountYT(id, box, allowControls) {
+  box.innerHTML = allowControls ? '<div id="ytp"></div>' : '<div id="ytp"></div><div class="yshield"></div>';
   loadYT(() => {
     yt = new YT.Player("ytp", {
       videoId: id, width: "100%", height: "100%",
-      playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, playsinline: 1, modestbranding: 1, fs: 0, iv_load_policy: 3, cc_load_policy: 0, cc_lang_pref: "xx" },
+      playerVars: allowControls
+        ? { autoplay: 1, controls: 1, rel: 0, playsinline: 1, modestbranding: 1, fs: 1 }
+        : { autoplay: 1, controls: 0, disablekb: 1, rel: 0, playsinline: 1, modestbranding: 1, fs: 0, iv_load_policy: 3, cc_load_policy: 0, cc_lang_pref: "xx" },
       events: {
         onReady: e => {
-          try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch (x) {}
+          if (!allowControls) { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch (x) {} }
           e.target.playVideo();
           setTimeout(() => { try { if (yt.getPlayerState() !== 1) { yt.mute(); yt.playVideo(); showYtUnmute(); } } catch (x) {} }, 2500);
         },
         onStateChange: e => {
-          if (e.data === 0) onVideoEnded();          // no auto-resume on pause (LMS behaviour)
+          if (e.data === 0) onVideoEnded();
           else onPlayState();
         },
         onError: () => { box.innerHTML = "<div style='color:#fff;padding:40px 20px;text-align:center;font-weight:600;'>This video cannot be played. Please contact support.</div>"; }
       }
     });
   });
-  runSessionScript();
+  if (portalMode === "SESSION") runSessionScript();
 }
 
 function showUnmuteHint(player) {
@@ -1504,8 +1835,6 @@ function renderSegClock(h, m, s) {
     `<div class="seg-clock"><span class="seg"><b>${p(h)}</b><small>hrs</small></span><span class="seg"><b>${p(m)}</b><small>min</small></span><span class="seg"><b>${p(s)}</b><small>sec</small></span></div>`;
 }
 
-
-/* DAY PICKER */
 document.getElementById("dayPick").addEventListener("click", e => {
   const b = e.target.closest(".day-opt"); if (!b) return;
   document.querySelectorAll(".day-opt").forEach(x => x.classList.toggle("sel", x === b));
@@ -1513,7 +1842,6 @@ document.getElementById("dayPick").addEventListener("click", e => {
   togglePasscodeVisibility();
 });
 
-/* FULL-SCREEN PROMPT: first after 2 min, then a long gap after each answer. Never forced. */
 const vCard = document.getElementById("videoCard"), fsModal = document.getElementById("fsModal");
 let fsNext = null;
 const inFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || vCard.classList.contains("pseudo");
@@ -1522,7 +1850,7 @@ function updFs() {
   fsBtnEl.textContent = inFs() ? "✕" : "⛶";
   fsBtnEl.setAttribute("aria-label", inFs() ? "Exit full screen" : "Full screen");
   if (inFs()) fsModal.classList.remove("open");
-  else {                                           // leaving fullscreen: participants list goes back to the page
+  else {
     const pp = document.getElementById("partPanel");
     if (pp.parentElement !== document.body) document.body.appendChild(pp);
   }
@@ -1551,13 +1879,11 @@ document.getElementById("fsLater").onclick = () => { fsModal.classList.remove("o
   updFs();
 }));
 setInterval(() => {
-  if (!currentCandidate || !scriptStarted || isSessionCompleted || document.hidden || inFs() || fsModal.classList.contains("open") || presence.active) return;
+  if (!currentCandidate || !scriptStarted || isSessionCompleted || portalMode === "TASKS" || document.hidden || inFs() || fsModal.classList.contains("open") || presence.active) return;
   if (fsNext === null) fsNext = Date.now() + 120000;
   if (Date.now() >= fsNext) fsModal.classList.add("open");
 }, 4000);
 
-
-/* PARTICIPANTS PANEL (Zoom-style roster) */
 const crowd = [];
 function ensureCrowd(n) {
   roster.forEach(p => { if (!crowd.some(c => c.full === p.full)) crowd.unshift({ full: p.full, city: p.city, ini: p.ini, color: p.color }); });
@@ -1604,11 +1930,8 @@ document.getElementById("ppSearch").addEventListener("input", renderParticipants
 ["viewerBtn", "zPart"].forEach(id => document.getElementById(id).addEventListener("click", openParticipants));
 document.getElementById("galleryStrip").addEventListener("click", e => { if (e.target.closest(".more")) openParticipants(); });
 setInterval(() => { if (document.getElementById("partPanel").classList.contains("open")) renderParticipants(); }, 5000);
-
-/* Participants count on the fullscreen button */
 setInterval(() => { document.getElementById("zCount").textContent = document.getElementById("viewerCount").textContent; }, 1000);
 
-/* CHAT ON / OFF: switch sits right above the chat. Chat keeps running while hidden; new-message count shows on the bar. */
 let chatUnread = 0;
 function chatUnreadTick(m) {
   const w = document.getElementById("chatWrap");
@@ -1628,9 +1951,8 @@ document.getElementById("chatSw").onclick = function () {
   }
 };
 
-/* CODE CARD */
 function renderCodeCard() {
-  if (!currentCandidate) return;
+  if (!currentCandidate || portalMode === "TASKS") return;
   const last = activeSession === 3, nxt = activeSession + 1;
   document.getElementById("codeTitle").textContent = last ? "Final session" : `Your Day ${nxt} login code is in this session`;
   document.getElementById("codeText").textContent = last ? "No new code this time. Watch to the end and your certificate unlocks." : `A code appears inside the video. Write it down now. Without it you cannot sign in for the next session.`;
@@ -1643,8 +1965,6 @@ document.getElementById("codeSave").onclick = () => {
   showToast(v ? "Code saved on this device" : "Enter the code first");
 };
 
-
-/* BACK-BUTTON GUARD: back press asks first instead of leaving the page */
 let backArmed = false, leaving = false;
 function armBackGuard() {
   if (backArmed) return;
@@ -1654,7 +1974,7 @@ function armBackGuard() {
 window.addEventListener("popstate", () => {
   if (!backArmed || leaving) return;
   try { history.pushState({ s: 1 }, "", location.href); } catch (e) {}
-  if (currentCandidate && !isSessionCompleted) document.getElementById("leaveModal").classList.add("open");
+  if (currentCandidate && !isSessionCompleted && !isTutorialTask()) document.getElementById("leaveModal").classList.add("open");
 });
 document.getElementById("lvStay").onclick = () => document.getElementById("leaveModal").classList.remove("open");
 document.getElementById("lvLeave").onclick = () => {
@@ -1666,18 +1986,14 @@ document.getElementById("lvLeave").onclick = () => {
 let wasAway = false;
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { wasAway = true; return; }
-  if (wasAway && currentCandidate && !isSessionCompleted) { showToast("Progress pauses while you are on another tab. Stay on this page."); }
+  if (wasAway && currentCandidate && !isSessionCompleted && !isTutorialTask()) { showToast("Progress pauses while you are on another tab. Stay on this page."); }
   wasAway = false;
 });
 
-// Seed the room with random participants
 for (let i = 0; i < 7; i++) addPerson();
 renderGallery();
-
 updateViewers();
 setInterval(updateViewers, 5000);
-
-// Evaluate time every second
 setInterval(evaluateTimeLockEngine, 1000);
 </script>
 </body>
