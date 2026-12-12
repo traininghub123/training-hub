@@ -629,36 +629,48 @@ body:not(.mode-tasks) .video-hud .ldot{width:10px;height:10px;margin-right:8px;v
 @media(max-width:599px){body:not(.mode-tasks) .status-bar{margin-bottom:8px}}
 
 
-/* ===== v12: AI-era login ===== */
-@keyframes aur{0%{background-position:0 0,100% 100%,0 0,0 0}100%{background-position:12% 8%,88% 92%,0 0,0 0}}
-@keyframes nodeglow{50%{box-shadow:0 0 0 4px rgba(99,102,241,.2),0 0 22px rgba(99,102,241,.9)}}
-@keyframes flow{to{background-position:0 200%}}
-@keyframes hue{to{background-position:200% 50%}}
-.auth-side{background-color:#04070F;background-image:radial-gradient(60% 50% at 18% 8%,rgba(99,102,241,.42),transparent 70%),radial-gradient(50% 45% at 92% 92%,rgba(34,211,238,.30),transparent 70%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px;animation:aur 12s ease-in-out infinite alternate}
-.auth-side:before{background:#7C3AED;opacity:.28}.auth-side:after{background:#06B6D4;opacity:.22}
-.auth-brand{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(255,255,255,.18);border-radius:99px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px);font-size:12px;letter-spacing:.04em;opacity:1}
-.auth-brand::before{content:"";width:7px;height:7px;border-radius:50%;background:#22D3EE;box-shadow:0 0 10px #22D3EE}
-.auth-side h2{background-image:linear-gradient(90deg,#fff 0%,#A5B4FC 30%,#67E8F9 55%,#fff 80%);background-size:250% auto;animation:fadeUp .7s .22s backwards,hue 7s 1s linear infinite}
-.auth-logo-badge{border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 40px rgba(99,102,241,.55)}
-.rm li::before{background:linear-gradient(135deg,#6366F1,#8B5CF6);box-shadow:0 0 18px rgba(99,102,241,.7);animation:nodeglow 3s ease-in-out infinite}
-.rm li:nth-child(2)::before{animation-delay:.4s}.rm li:nth-child(3)::before{animation-delay:.8s}.rm li:nth-child(4)::before{animation-delay:1.2s}.rm li:nth-child(5)::before{animation-delay:1.6s}
-.rm li.task::before{background:rgba(6,182,212,.1);border:2px solid #22D3EE;box-shadow:0 0 16px rgba(34,211,238,.45);animation:none}
-.rm li.fin::before{background:linear-gradient(135deg,#10B981,#22D3EE);box-shadow:0 0 18px rgba(16,185,129,.7)}
-.rm li:not(:last-child)::after{width:2px;background:linear-gradient(#6366F1,#22D3EE,#6366F1);background-size:100% 200%;animation:flow 3s linear infinite;opacity:.7}
-.rm li.task:not(:last-child)::after{background:linear-gradient(#22D3EE,#6366F1,#22D3EE);background-size:100% 200%}
-.rm-b b{font-size:15.5px;letter-spacing:-.01em}
-.rm-note{background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(34,211,238,.08));border:1px solid rgba(165,180,252,.28);backdrop-filter:blur(10px)}
-.auth-card{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,rgba(99,102,241,.8),rgba(34,211,238,.55),rgba(168,85,247,.55)) border-box;box-shadow:0 30px 80px -24px rgba(99,102,241,.45),0 0 0 1px rgba(255,255,255,.02)}
-.auth-security-pill{background:linear-gradient(90deg,rgba(22,163,74,.14),rgba(34,211,238,.1))}
-.auth-input{background:color-mix(in srgb,var(--bg) 70%,transparent)}
-.auth-input:focus{border-color:#6366F1;box-shadow:0 0 0 4px rgba(99,102,241,.2),0 8px 24px -8px rgba(99,102,241,.45)}
-.day-opt{transition:.25s}.day-opt.sel{border-color:transparent;background:linear-gradient(var(--soft),var(--soft)) padding-box,linear-gradient(135deg,#6366F1,#22D3EE) border-box;border:1.5px solid transparent;box-shadow:0 8px 22px -10px rgba(99,102,241,.6)}
-.auth-btn{background:linear-gradient(110deg,#4F46E5,#7C3AED 40%,#06B6D4 100%);background-size:200% 100%;color:#fff;transition:background-position .5s,transform .15s,box-shadow .25s}
-.auth-btn:hover{background-position:100% 0}
-.auth-hint2,.auth-note{border:1px solid var(--line)}
-@media(max-width:599px){.auth-card{border-radius:22px}.auth-side h2{font-size:27px}}
 /* video Live pill */
 body:not(.mode-tasks) .video-hud{background:rgba(24,24,24,.72);padding:7px 16px 7px 13px;border-radius:99px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-shadow:none;font-size:15px}
+
+
+/* ===== v13: professional login + single timer in tasks ===== */
+/* --- login: calm enterprise look --- */
+.auth-overlay{overscroll-behavior:none;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+.auth-overlay,.auth-overlay *{animation:none!important}
+.auth-side{background:#0B1220;background-image:none;border-right:1px solid rgba(255,255,255,.06)}
+.auth-side:before,.auth-side:after{display:none}
+.auth-logo-badge{border-radius:12px;box-shadow:none}
+.auth-brand{display:block;padding:0;border:0;background:none;backdrop-filter:none;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8EA0C4}
+.auth-brand::before{display:none}
+.auth-side h2{background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.auth-side p{color:#9FB0D3;font-size:15px}
+.rm li::before{background:#4F46E5;box-shadow:none;border-radius:50%;width:28px;height:28px;font-size:12px}
+.rm li.task::before{background:transparent;border:1.5px solid #5EEAD4;color:#5EEAD4;box-shadow:none}
+.rm li.fin::before{background:#16A34A;box-shadow:none}
+.rm li:not(:last-child)::after{left:13px;top:28px;width:1px;background:rgba(255,255,255,.18);opacity:1}
+.rm li.task:not(:last-child)::after{background:rgba(255,255,255,.18)}
+.rm-k{color:#7C8DB5;letter-spacing:.08em}.rm li.task .rm-k{color:#5EEAD4}
+.rm-b b{font-size:15px;font-weight:600;color:#fff}.rm-b small{color:#9FB0D3;opacity:1}
+.rm-note{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);backdrop-filter:none;border-radius:10px;color:#B7C3E0}
+.auth-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(10,16,32,.06),0 20px 40px -20px rgba(10,16,32,.25)}
+.auth-title{font-size:22px;font-weight:700}
+.auth-security-pill{background:none;padding:0;font-size:12.5px;font-weight:600;color:var(--mute)}
+.auth-input{height:48px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.auth-input:focus{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,.18);transform:none}
+.day-opt{border-radius:10px;background:var(--card)}
+.day-opt.sel{background:var(--soft);border:1.5px solid #4F46E5;box-shadow:none}
+.auth-btn{height:50px;border-radius:10px;background:#4F46E5;box-shadow:none;font-size:15px}
+.auth-btn:hover{background:#4338CA;box-shadow:none}.auth-btn::after{display:none}
+.auth-note,.auth-hint2{border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:12.5px}
+.auth-hint2{margin:-4px 0 16px}
+@media(min-width:900px){.auth-card{padding:36px 34px}}
+/* --- tasks: show the timer ONCE --- */
+body.mode-tasks .countdown{display:none!important}
+body.mode-tasks .stats{grid-template-columns:1fr!important}
+body.mode-tasks .stats .stat:not(:nth-child(3)){display:none!important}
+body.mode-tasks .stats .stat:nth-child(3){grid-column:1}
+body.mode-tasks .btn:disabled{font-size:0;line-height:0}
+body.mode-tasks .btn:disabled::after{content:"🔒 Finish the video to continue";font-size:15px;line-height:1.2;font-weight:700}
 
 </style>
 </head>
