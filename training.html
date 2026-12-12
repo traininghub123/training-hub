@@ -849,6 +849,32 @@ button,a,.t-item,.day-opt,.rm li{touch-action:manipulation}
 .jnow{position:relative;padding-right:64px}
 .jpct{position:absolute;top:50%;right:12px;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;padding:5px 10px;border-radius:99px;background:var(--pri);color:var(--pri-ink)}
 
+
+/* ===== v19: away notice + completion confetti ===== */
+.away{display:none;position:fixed;inset:0;z-index:2150;background:rgba(4,7,15,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:flex-end;justify-content:center;padding:12px}
+.away.open{display:flex}
+.away-card{width:100%;max-width:420px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:26px 22px calc(20px + var(--safe-b));text-align:center;animation:sheetUp .4s cubic-bezier(.2,.8,.2,1) both}
+.away-ico{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;background:rgba(245,158,11,.14);color:#F59E0B;border:1.5px solid rgba(245,158,11,.4)}
+.away-card h3{font-size:20px;letter-spacing:-.02em}
+.away-card p{font-size:14px;color:var(--mute);margin:8px 0 18px;line-height:1.55}
+.away-card button{width:100%;height:52px;border:0;border-radius:14px;background:var(--pri);color:var(--pri-ink);font-weight:800;font-size:15px;cursor:pointer}
+@media(min-width:700px){.away{align-items:center}}
+.cf{position:fixed;top:-16px;z-index:2300;width:8px;height:14px;border-radius:2px;pointer-events:none;animation:cfall var(--t,2.4s) cubic-bezier(.25,.6,.4,1) forwards}
+@keyframes cfall{to{transform:translate3d(var(--x,0),108vh,0) rotate(var(--r,540deg));opacity:.9}}
+.cfmsg{position:fixed;top:calc(16px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:2310;display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:99px;background:#0F1B33;color:#fff;font-size:14px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.35);animation:cfm 3.2s both;pointer-events:none;white-space:nowrap}
+.cfmsg i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#16A34A;display:grid;place-items:center;font-size:12px}
+@keyframes cfm{0%{opacity:0;transform:translate(-50%,-16px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+
+
+/* ===== v20: calmer progress (no ticking % beside the video) ===== */
+.jpct{display:none!important}
+.jnow{padding-right:13px}
+body.mode-tasks #jrText{display:none}
+body.mode-tasks .journey{padding:10px clamp(10px,2vw,20px)}
+body.mode-tasks .jr{margin-bottom:8px}
+body.mode-tasks .jnow{padding:8px 12px}
+body.mode-tasks #progressPercent{display:none}
+
 </style>
 </head>
 <body>
@@ -969,6 +995,7 @@ button,a,.t-item,.day-opt,.rm li{touch-action:manipulation}
 
 <div class="ti" id="taskIntro" role="dialog" aria-modal="true" aria-labelledby="tiTitle"><div class="ti-card"><div class="ti-ico">📚</div><h2 id="tiTitle">Next: Your Tasks</h2><p>These are short self-paced videos. They open automatically on this page after every live session.</p><ol><li>Watch each video in order. Locked ones open when the previous is done.</li><li>Stay on this tab and tap "Yes, I'm here" when asked.</li><li>After the last task, <span id="tiNext">your next session</span> unlocks.</li></ol><button type="button" class="ti-go" id="tiGo">Start tasks</button></div></div>
 <div class="rmm" id="rmModal" role="dialog" aria-modal="true" aria-labelledby="rmmT"><div class="rmm-card"><button type="button" class="rmm-x" id="rmmX" aria-label="Close">✕</button><span class="rmm-k" id="rmmK"></span><h3 id="rmmT"></h3><div class="rmm-time" id="rmmTime"></div><p id="rmmD"></p><ul id="rmmL"></ul><div class="rmm-n" id="rmmN"></div><div class="rmm-nav"><button type="button" id="rmmPrev">‹ Previous</button><button type="button" id="rmmNext">Next ›</button></div></div></div>
+<div class="away" id="awayModal" role="alertdialog" aria-modal="true" aria-labelledby="awayT"><div class="away-card"><div class="away-ico">!</div><h3 id="awayT">You left the session</h3><p id="awayP"></p><button type="button" id="awayGo">Continue</button></div></div>
 <header class="topbar">
   <div class="tb-row">
     <div class="brand-wrapper">
@@ -2585,6 +2612,57 @@ setInterval(evaluateTimeLockEngine, 1000);
   let wl=null;
   async function lock(){ try{ if("wakeLock" in navigator&&currentCandidate&&!document.hidden&&!wl){ wl=await navigator.wakeLock.request("screen"); wl.addEventListener("release",()=>{wl=null}); } }catch(e){} }
   setInterval(lock,5000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden)lock(); });
+})();
+</script>
+
+<script>
+/* v19 additive: away notice + completion confetti (UI only) */
+(function(){
+  const $=id=>document.getElementById(id);
+  const tut=()=>portalMode==="TASKS"&&activeTask&&activeTask.mode==="Tutorial";
+  const watching=()=>currentCandidate&&!isSessionCompleted&&!tut()&&!document.body.classList.contains("locked");
+  let awayAt=0, title="", t=null;
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){
+      if(!watching())return;
+      awayAt=Date.now(); title=document.title; document.title="⚠ Return to your session";
+    }else{
+      if(!awayAt)return;
+      document.title=title||document.title;
+      const s=Math.round((Date.now()-awayAt)/1000); awayAt=0;
+      if(s<3||!watching())return;
+      const d=s>=60?Math.floor(s/60)+" min "+(s%60)+" sec":s+" seconds";
+      $("awayP").textContent="You were away for "+d+". Watch time is not counted while this tab is out of view. Your session has resumed.";
+      $("awayModal").classList.add("open"); clearTimeout(t); t=setTimeout(close,15000);
+    }
+  });
+  function close(){ $("awayModal").classList.remove("open"); clearTimeout(t); }
+  $("awayGo").onclick=close;
+  /* confetti */
+  const COL=["#4F46E5","#22D3EE","#10B981","#F59E0B","#A78BFA","#FFFFFF"];
+  function burst(msg,n){
+    const m=document.createElement("div"); m.className="cfmsg"; m.innerHTML="<i>✓</i>"+msg; document.body.appendChild(m); setTimeout(()=>m.remove(),3300);
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    for(let k=0;k<n;k++){
+      const c=document.createElement("span"); c.className="cf";
+      c.style.left=Math.random()*100+"vw"; c.style.background=COL[k%COL.length];
+      c.style.setProperty("--x",(Math.random()*160-80)+"px"); c.style.setProperty("--r",(360+Math.random()*540)+"deg");
+      c.style.setProperty("--t",(1.8+Math.random()*1.4)+"s"); c.style.animationDelay=(Math.random()*.35)+"s";
+      document.body.appendChild(c); setTimeout(()=>c.remove(),3800);
+    }
+  }
+  let last=null;
+  setInterval(()=>{ try{
+    if(!currentCandidate)return;
+    const n=completedTaskIds.length;
+    if(last===null){ last=n; return; }
+    if(n>last){
+      const L=allTasksList.filter(x=>x.afterSession===activeSession);
+      const all=L.length&&L.every(x=>completedTaskIds.includes(x.id));
+      all?burst("All Day "+activeSession+" tasks completed",70):burst("Task completed",36);
+    }
+    last=n;
+  }catch(e){} },500);
 })();
 </script>
 
