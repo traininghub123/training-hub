@@ -833,6 +833,22 @@ body.mode-tasks .livemeta,body.mode-tasks .pinned{display:none}
 .rmm-nav button:disabled{opacity:.35}
 @media(min-width:700px){.rmm{align-items:center}.rmm-card{border-radius:24px}}
 
+
+/* ===== v18: live-moving journey progress + mobile hardening ===== */
+html,body{overscroll-behavior-y:contain}
+button,a,.t-item,.day-opt,.rm li{touch-action:manipulation}
+.jr{position:relative;--jd:24px;--jp:0}
+@media(min-width:700px){.jr{--jd:28px}}
+.jr li+li::before{display:none!important}
+.jr::before,.jr::after{content:"";position:absolute;left:10%;top:calc(var(--jd)/2 - 1.5px);height:3px;border-radius:3px}
+.jr::before{right:10%;background:var(--line)}
+.jr::after{width:calc(80% * var(--jp) / 100);background:linear-gradient(90deg,var(--pri),#22D3EE);box-shadow:0 0 12px color-mix(in srgb,var(--pri) 70%,transparent);transition:width 1s linear;background-size:200% 100%;animation:jrflow 2.4s linear infinite}
+@keyframes jrflow{to{background-position:-200% 0}}
+.jr li.cur .jd{animation:jdp 1.8s ease-in-out infinite}
+@keyframes jdp{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--pri) 8%,transparent)}}
+.jnow{position:relative;padding-right:64px}
+.jpct{position:absolute;top:50%;right:12px;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;padding:5px 10px;border-radius:99px;background:var(--pri);color:var(--pri-ink)}
+
 </style>
 </head>
 <body>
@@ -965,7 +981,7 @@ body.mode-tasks .livemeta,body.mode-tasks .pinned{display:none}
 </header>
 
 <div class="page">
-<section class="journey" id="journey" aria-label="Your program journey"><ol class="jr" id="jrSteps"><li><span class="jd" data-n="1"></span>Day 1<br>Live</li><li data-t="1"><span class="jd" data-n="2"></span>Day 1<br>Tasks</li><li><span class="jd" data-n="3"></span>Day 2<br>Live</li><li data-t="1"><span class="jd" data-n="4"></span>Day 2<br>Tasks</li><li><span class="jd" data-n="5"></span>Day 3<br>Live</li></ol><div class="jnow"><b id="jrTitle">Your journey</b><span id="jrText"></span></div></section>
+<section class="journey" id="journey" aria-label="Your program journey"><ol class="jr" id="jrSteps"><li><span class="jd" data-n="1"></span>Day 1<br>Live</li><li data-t="1"><span class="jd" data-n="2"></span>Day 1<br>Tasks</li><li><span class="jd" data-n="3"></span>Day 2<br>Live</li><li data-t="1"><span class="jd" data-n="4"></span>Day 2<br>Tasks</li><li><span class="jd" data-n="5"></span>Day 3<br>Live</li></ol><div class="jnow"><b id="jrTitle">Your journey</b><span id="jrText"></span><i class="jpct" id="jrPct">0%</i></div></section>
 
   <div class="status-bar">
     <div class="live-wrap"><div class="dot" id="statusDot"></div><span id="liveStatus">Checking status…</span></div>
@@ -2541,6 +2557,34 @@ setInterval(evaluateTimeLockEngine, 1000);
   M.onclick=e=>{ if(e.target===M)M.classList.remove("open"); };
   $("rmmPrev").onclick=()=>show(cur-1); $("rmmNext").onclick=()=>show(cur+1);
   document.addEventListener("keydown",e=>{ if(e.key==="Escape")M.classList.remove("open"); });
+})();
+</script>
+
+<script>
+/* v18 additive: live journey progress, wake lock, milestone toast */
+(function(){
+  const jr=document.getElementById("jrSteps"), pct=document.getElementById("jrPct"); let lastI=-1;
+  function frac(){
+    if(portalMode==="TASKS"){
+      const L=allTasksList.filter(t=>t.afterSession===activeSession), n=L.length; if(!n)return 1;
+      const done=L.filter(t=>completedTaskIds.includes(t.id)).length;
+      let cur=0; if(activeTask&&!completedTaskIds.includes(activeTask.id)&&activeTask.mode!=="Tutorial") cur=Math.min(1,secondsWatched/Math.max(1,requiredSeconds));
+      return Math.min(1,(done+cur)/n);
+    }
+    return isSessionCompleted?1:Math.min(1,secondsWatched/Math.max(1,requiredSeconds));
+  }
+  setInterval(()=>{ try{
+    if(!currentCandidate)return;
+    const i=Math.min(4,portalMode==="TASKS"?(activeSession-1)*2+1:(activeSession-1)*2), f=frac();
+    jr.style.setProperty("--jp",((i+f)/4*100).toFixed(2));
+    pct.textContent=Math.round(f*100)+"%";
+    if(lastI>=0&&i>lastI) showToast("✅ Step "+(lastI+1)+" complete");
+    lastI=i;
+  }catch(e){} },1000);
+  /* keep the screen awake while watching (mobile) */
+  let wl=null;
+  async function lock(){ try{ if("wakeLock" in navigator&&currentCandidate&&!document.hidden&&!wl){ wl=await navigator.wakeLock.request("screen"); wl.addEventListener("release",()=>{wl=null}); } }catch(e){} }
+  setInterval(lock,5000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden)lock(); });
 })();
 </script>
 
