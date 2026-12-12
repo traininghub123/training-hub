@@ -605,8 +605,8 @@ body.mode-tasks .task-done-card{border-radius:24px}
 /* ===== v11: LIVE indicators + polish ===== */
 @keyframes ldp{0%{box-shadow:0 0 0 0 rgba(239,68,68,.65);opacity:1}70%{box-shadow:0 0 0 9px rgba(239,68,68,0)}50%{opacity:.35}100%{box-shadow:0 0 0 0 rgba(239,68,68,0);opacity:1}}
 .ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:7px;vertical-align:1px;animation:ldp 1.3s infinite}
-body:not(.mode-tasks) .video-hud{display:flex;align-items:center;background:#CC0000;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 10px 5px 8px;border-radius:4px;backdrop-filter:none}
-body:not(.mode-tasks) .video-hud .ldot{width:7px;height:7px;margin-right:6px;vertical-align:0}
+body:not(.mode-tasks) .video-hud{display:flex;align-items:center;background:none;color:#fff;font-size:16px;font-weight:600;letter-spacing:0;padding:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+body:not(.mode-tasks) .video-hud .ldot{width:10px;height:10px;margin-right:8px;vertical-align:0;background:#E8173F;box-shadow:0 0 0 0 rgba(232,23,63,.6)}
 /* chat polish */
 .msg:has(.badge-host){background:var(--soft);border-left:3px solid var(--pri)}
 .msg.you{border-right:3px solid var(--pri)}
@@ -788,7 +788,7 @@ body:not(.mode-tasks) .video-hud .ldot{width:7px;height:7px;margin-right:6px;ver
   <div class="stage-layout">
     <div class="stage-main">
       <div class="video-card" id="videoCard">
-        <div class="video-hud" id="videoHud"><i class="ldot"></i>LIVE</div>
+        <div class="video-hud" id="videoHud"><i class="ldot"></i>Live</div>
         <button class="fs-btn" id="fsBtn" type="button" aria-label="Full screen">⛶</button>
         <button class="fs-part" id="zPart" type="button">👥 Participants<b id="zCount">--</b></button>
         <div id="videoContainer"></div>
