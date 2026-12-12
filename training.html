@@ -599,20 +599,14 @@ body.mode-tasks .task-done-card{border-radius:24px}
   .video-card{margin:0 -10px;border-radius:0!important}
   .journey{padding:12px 6px}
   .brand-sub{display:none}
-  .info-box{display:none}
-  body.mode-tasks .info-box{display:block}
 }
 
 
 /* ===== v11: LIVE indicators + polish ===== */
 @keyframes ldp{0%{box-shadow:0 0 0 0 rgba(239,68,68,.65);opacity:1}70%{box-shadow:0 0 0 9px rgba(239,68,68,0)}50%{opacity:.35}100%{box-shadow:0 0 0 0 rgba(239,68,68,0);opacity:1}}
 .ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:7px;vertical-align:1px;animation:ldp 1.3s infinite}
-body:not(.mode-tasks) .video-hud{background:#E11D2E;color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;padding:6px 13px 6px 11px;border-radius:7px;box-shadow:0 4px 14px rgba(225,29,46,.45)}
-body:not(.mode-tasks):not(.locked) #statusDot{background:#EF4444!important;width:10px;height:10px;animation:ldp 1.3s infinite}
-body:not(.mode-tasks) .live-wrap{font-size:14px;font-weight:800;letter-spacing:-.01em}
-body:not(.mode-tasks) .live-wrap::after{content:"LIVE";order:-1;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:#E11D2E;padding:3px 8px;border-radius:5px}
-body:not(.mode-tasks) .live-wrap{gap:8px}
-body:not(.mode-tasks) .live-wrap .dot{order:-2}
+body:not(.mode-tasks) .video-hud{display:flex;align-items:center;background:#CC0000;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 10px 5px 8px;border-radius:4px;backdrop-filter:none}
+body:not(.mode-tasks) .video-hud .ldot{width:7px;height:7px;margin-right:6px;vertical-align:0}
 /* chat polish */
 .msg:has(.badge-host){background:var(--soft);border-left:3px solid var(--pri)}
 .msg.you{border-right:3px solid var(--pri)}
@@ -632,7 +626,7 @@ body:not(.mode-tasks) .live-wrap .dot{order:-2}
 .video-card{outline:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .code-card{border-radius:16px}
 .toast{border-left:3px solid var(--pri);border-radius:10px}
-@media(max-width:599px){body:not(.mode-tasks) .live-wrap{font-size:13px}body:not(.mode-tasks) .status-bar{margin-bottom:8px}}
+@media(max-width:599px){body:not(.mode-tasks) .status-bar{margin-bottom:8px}}
 
 </style>
 </head>
@@ -794,7 +788,7 @@ body:not(.mode-tasks) .live-wrap .dot{order:-2}
   <div class="stage-layout">
     <div class="stage-main">
       <div class="video-card" id="videoCard">
-        <div class="video-hud" id="videoHud"><i class="ldot"></i>LIVE · HD</div>
+        <div class="video-hud" id="videoHud"><i class="ldot"></i>LIVE</div>
         <button class="fs-btn" id="fsBtn" type="button" aria-label="Full screen">⛶</button>
         <button class="fs-part" id="zPart" type="button">👥 Participants<b id="zCount">--</b></button>
         <div id="videoContainer"></div>
