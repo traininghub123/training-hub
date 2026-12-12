@@ -792,6 +792,47 @@ body.mode-tasks .video-card{box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
   .jnow b{font-size:13.5px}
 }
 
+
+/* ===== v17: dark-mode day cards, live-room feel, tappable roadmap ===== */
+.day-opt small{color:color-mix(in srgb,var(--ink) 68%,transparent)}
+.day-opt b{color:var(--ink)}
+.day-opt.sel{background:linear-gradient(color-mix(in srgb,var(--pri) 16%,var(--card)),color-mix(in srgb,var(--pri) 16%,var(--card))) padding-box,linear-gradient(135deg,#6366F1,#22D3EE) border-box}
+.day-opt.sel small{color:var(--ink);opacity:.85}
+/* live room: no test-looking blocks, no duplicate progress */
+body:not(.mode-tasks) .access-box,body:not(.mode-tasks) .stats,body:not(.mode-tasks) .countdown{display:none!important}
+body.mode-tasks .livemeta,body.mode-tasks .pinned{display:none}
+.livemeta{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r,16px);background:var(--card)}
+.lm-title{font-size:clamp(16px,2vw,20px);font-weight:800;letter-spacing:-.02em}
+.lm-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:13px;color:var(--mute);font-weight:600}
+.lm-live{display:inline-flex;align-items:center;color:#fff;background:#CC0000;border-radius:5px;padding:2px 8px 2px 6px;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.lm-live .ldot{width:6px;height:6px;margin-right:5px}
+.lm-row b{color:var(--ink)}
+.lm-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lm-act button{height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer;font-weight:700;font-size:14px;transition:transform .15s,border-color .2s}
+.lm-act button:hover{border-color:var(--pri)}.lm-act button:active{transform:scale(.92)}
+.lm-act .hand{margin-left:auto;background:var(--soft)}
+@keyframes flt{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-190px) translateX(var(--dx,0)) scale(1.25);opacity:0}}
+.fl{position:absolute;bottom:56px;z-index:9;font-size:26px;pointer-events:none;animation:flt 2.4s ease-out forwards}
+.pinned{padding:9px 14px;font-size:12.5px;background:var(--soft);border-bottom:1px solid var(--line);color:var(--mute)}.pinned b{color:var(--ink)}
+/* roadmap detail sheet */
+.rm li{cursor:pointer}
+.rmm{display:none;position:fixed;inset:0;z-index:1100;background:rgba(4,7,15,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:flex-end;justify-content:center}
+.rmm.open{display:flex}
+.rmm-card{position:relative;width:100%;max-width:540px;max-height:88dvh;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:28px 28px 0 0;padding:26px 20px calc(18px + var(--safe-b));animation:sheetUp .45s cubic-bezier(.2,.8,.2,1) both}
+.rmm-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);cursor:pointer}
+.rmm-k{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--pri)}
+.rmm-card h3{font-size:22px;margin:10px 0 2px;letter-spacing:-.02em}
+.rmm-time{font-size:13px;color:var(--mute);font-weight:600}
+.rmm-card p{font-size:14px;color:var(--mute);margin:12px 0}
+.rmm-card ul{list-style:none;display:grid;gap:8px;margin-bottom:12px}
+.rmm-card li{display:flex;gap:10px;font-size:14px;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.rmm-card li::before{content:"✓";color:var(--ok);font-weight:800}
+.rmm-n{padding:11px 13px;border-radius:12px;border-left:3px solid var(--pri);background:var(--soft);font-size:13px}
+.rmm-nav{display:flex;gap:10px;margin-top:16px}
+.rmm-nav button{flex:1;height:48px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.rmm-nav button:disabled{opacity:.35}
+@media(min-width:700px){.rmm{align-items:center}.rmm-card{border-radius:24px}}
+
 </style>
 </head>
 <body>
@@ -911,6 +952,7 @@ body.mode-tasks .video-card{box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
 </div>
 
 <div class="ti" id="taskIntro" role="dialog" aria-modal="true" aria-labelledby="tiTitle"><div class="ti-card"><div class="ti-ico">📚</div><h2 id="tiTitle">Next: Your Tasks</h2><p>These are short self-paced videos. They open automatically on this page after every live session.</p><ol><li>Watch each video in order. Locked ones open when the previous is done.</li><li>Stay on this tab and tap "Yes, I'm here" when asked.</li><li>After the last task, <span id="tiNext">your next session</span> unlocks.</li></ol><button type="button" class="ti-go" id="tiGo">Start tasks</button></div></div>
+<div class="rmm" id="rmModal" role="dialog" aria-modal="true" aria-labelledby="rmmT"><div class="rmm-card"><button type="button" class="rmm-x" id="rmmX" aria-label="Close">✕</button><span class="rmm-k" id="rmmK"></span><h3 id="rmmT"></h3><div class="rmm-time" id="rmmTime"></div><p id="rmmD"></p><ul id="rmmL"></ul><div class="rmm-n" id="rmmN"></div><div class="rmm-nav"><button type="button" id="rmmPrev">‹ Previous</button><button type="button" id="rmmNext">Next ›</button></div></div></div>
 <header class="topbar">
   <div class="tb-row">
     <div class="brand-wrapper">
@@ -960,6 +1002,7 @@ body.mode-tasks .video-card{box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
         <button type="button" class="tap-play" id="tapPlay">▶ Tap to play</button>
         <div class="vtoasts" id="vToasts"></div>
       </div>
+      <section class="livemeta" id="liveMeta"><div class="lm-title" id="lmTitle">Live Session</div><div class="lm-row"><span class="lm-live"><i class="ldot"></i>LIVE</span><span id="lmWatch">-- watching</span><span>·</span><span>Host: <b>Lead Instructor</b></span><span>·</span><span id="lmTime">In room 00:00</span><span>·</span><span>You: <b id="lmYou"></b></span></div><div class="lm-act"><button type="button" data-r="👍" aria-label="Like">👍</button><button type="button" data-r="👏" aria-label="Clap">👏</button><button type="button" data-r="❤️" aria-label="Love">❤️</button><button type="button" data-r="🔥" aria-label="Fire">🔥</button><button type="button" class="hand" id="lmHand">✋ Raise hand</button></div></section>
       <div class="stats">
         <div class="stat"><div class="stat-label">Candidate</div><div class="stat-value" id="hudCandidateName" style="color:var(--pri)">--</div></div>
         <div class="stat"><div class="stat-label" id="statClockLabel">Time in session</div><div class="stat-value" id="hudStreamClock">00:00</div></div>
@@ -975,6 +1018,7 @@ body.mode-tasks .video-card{box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
         <div class="cb-r"><span class="cb-new" id="cbNew">0</span><button type="button" class="cb-sw" id="chatSw" role="switch" aria-checked="true" aria-label="Turn live chat on or off"></button></div>
       </div>
       <div class="chat-panel">
+        <div class="pinned">📌 <b>Pinned by host:</b> Keep this tab open till the end. Attendance is recorded for everyone present.</div>
         <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
         <div class="chat-form"><input type="text" id="chatInput" maxlength="200" placeholder="Type a message…" autocomplete="off" enterkeyhint="send"><button type="button" id="chatSendBtn">Send</button></div>
       </div>
@@ -2451,6 +2495,52 @@ setInterval(evaluateTimeLockEngine, 1000);
   setInterval(()=>{
     try{ if(portalMode!==last){ if(portalMode==="TASKS"&&currentCandidate)showIntro(); last=portalMode; } render(); }catch(e){}
   },600);
+})();
+</script>
+
+<script>
+/* v17 additive UI: live-room meta, reactions, roadmap detail sheet */
+(function(){
+  const $=id=>document.getElementById(id);
+  /* live meta sync */
+  setInterval(()=>{ try{
+    const b=document.querySelector(".brand"); if(b)$("lmTitle").textContent=b.textContent;
+    $("lmWatch").textContent=($("viewerCount").textContent||"--")+" watching";
+    $("lmYou").textContent=$("hudCandidateName").textContent||"";
+    $("lmTime").textContent="In room "+$("hudStreamClock").textContent;
+  }catch(e){} },1000);
+  /* reactions */
+  const vc=$("videoCard");
+  function spawn(e){ const s=document.createElement("span"); s.className="fl"; s.textContent=e;
+    s.style.right=(8+Math.random()*60)+"px"; s.style.setProperty("--dx",(Math.random()*60-30)+"px");
+    vc.appendChild(s); setTimeout(()=>s.remove(),2500); }
+  document.querySelectorAll(".lm-act [data-r]").forEach(b=>b.onclick=()=>{ spawn(b.dataset.r); });
+  setInterval(()=>{ try{ if(portalMode==="SESSION"&&isPlaying()&&!document.hidden&&Math.random()<.5) spawn(["👍","👏","❤️","🔥","👍"][Math.floor(Math.random()*5)]); }catch(e){} },3500);
+  $("lmHand").onclick=function(){ try{
+    addChatMessage({name:currentCandidate.name,text:"✋ Raised hand",you:true});
+    showToast("Host can see your raised hand");
+    say("Lead Instructor","@"+first(currentCandidate.name)+" Noted. I will take your question shortly.",true,rand(8,14));
+  }catch(e){} };
+  /* roadmap detail */
+  const D=[
+   {k:"Live session",t:"Day 1 · Foundation",tm:"1:00 – 4:00 PM",d:"Your first live session with the instructor and your batch.",l:["Program overview and what is expected from you","How your first weeks will run","Attendance is recorded for the full session"],n:"A session code appears inside the video. Note it down. You need it to sign in to Day 2."},
+   {k:"Self-paced",t:"Day 1 Tasks",tm:"Opens automatically after Day 1",d:"Short video modules you complete in order, on this same portal.",l:["Mandatory videos cannot be skipped","Tutorial videos can be paused and rewatched","ID and tools setup is guided step by step"],n:"All Day 1 tasks must be finished before the Day 2 live session opens for you."},
+   {k:"Live session",t:"Day 2 · Clarification",tm:"2:00 – 5:00 PM",d:"Clear your doubts and understand the process, live with the instructor.",l:["Ask questions in the live chat","Process walkthrough with examples","Attendance is recorded"],n:"Sign in with the Day 1 session code. Another code appears in this session for Day 3."},
+   {k:"Self-paced",t:"Day 2 Tasks",tm:"Opens automatically after Day 2",d:"Advanced operational modules to prepare you for execution.",l:["Watch in order, one unlocks the next","Stay on the tab, presence checks may appear","Progress is saved after each task"],n:"Finish all Day 2 tasks to unlock the Day 3 session."},
+   {k:"Live session + certificate",t:"Day 3 · Execution",tm:"3:00 – 6:00 PM",d:"The final module: your execution plan, then your completion certificate.",l:["Execution plan walkthrough","Final questions with the instructor","Completion certificate unlocks at the end"],n:"Sign in with the Day 2 session code. No new code this time."}
+  ];
+  const M=$("rmModal"); let cur=0;
+  function show(i){ cur=i; const x=D[i];
+    $("rmmK").textContent=x.k; $("rmmT").textContent=x.t; $("rmmTime").textContent="Step "+(i+1)+" of 5 · "+x.tm;
+    $("rmmD").textContent=x.d; $("rmmN").textContent=x.n;
+    $("rmmL").innerHTML=""; x.l.forEach(s=>{const li=document.createElement("li");li.textContent=s;$("rmmL").appendChild(li)});
+    $("rmmPrev").disabled=i===0; $("rmmNext").disabled=i===D.length-1; M.classList.add("open"); }
+  const rm=document.querySelector(".rm");
+  [].forEach.call(rm.children,(li,i)=>{ li.tabIndex=0; li.setAttribute("role","button"); li.onclick=()=>show(i); li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(i)}}; });
+  $("rmmX").onclick=()=>M.classList.remove("open");
+  M.onclick=e=>{ if(e.target===M)M.classList.remove("open"); };
+  $("rmmPrev").onclick=()=>show(cur-1); $("rmmNext").onclick=()=>show(cur+1);
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape")M.classList.remove("open"); });
 })();
 </script>
 
