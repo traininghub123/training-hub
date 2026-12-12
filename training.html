@@ -566,6 +566,43 @@ body.mode-tasks .task-done-card{border-radius:24px}
   .stage-layout{grid-template-columns:minmax(0,1fr) 300px!important}
 }
 
+
+/* ===== v10: journey stepper, auto task hand-off, mobile-first ===== */
+.journey{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px 12px;margin-bottom:12px}
+.jr{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:12px}
+.jr li{position:relative;text-align:center;font-size:10.5px;font-weight:700;color:var(--mute);line-height:1.25}
+.jr li+li::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--line)}
+.jr li.done::before,.jr li.cur::before{background:var(--pri)}
+.jd{position:relative;z-index:1;display:grid;place-items:center;width:24px;height:24px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:11px;font-weight:800}
+.jd::after{content:attr(data-n)}
+.jr li.t .jd{border-radius:7px}
+.jr li.done .jd{background:var(--ok);border-color:var(--ok);color:#fff}.jr li.done .jd::after{content:"✓"}
+.jr li.cur{color:var(--ink)}
+.jr li.cur .jd{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 22%,transparent)}
+.jnow{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:12px;background:var(--soft);border-left:4px solid var(--pri)}
+.jnow b{font-size:14px}.jnow span{font-size:12.5px;color:var(--mute);line-height:1.5}
+@media(min-width:700px){.jr li{font-size:12px}.jd{width:28px;height:28px}.jr li+li::before{top:13px}.jnow{flex-direction:row;gap:12px;align-items:center}.jnow b{flex:none}}
+.ti{display:none;position:fixed;inset:0;z-index:2050;background:rgba(6,10,20,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:flex-end;justify-content:center;padding:12px}
+.ti.open{display:flex}
+.ti-card{width:100%;max-width:440px;background:var(--card);color:var(--ink);border-radius:24px;padding:26px 20px calc(20px + var(--safe-b));animation:rise .4s both;text-align:center}
+.ti-ico{font-size:40px}.ti-card h2{font-size:21px;letter-spacing:-.02em;margin:6px 0}.ti-card>p{font-size:14px;color:var(--mute)}
+.ti-card ol{list-style:none;counter-reset:s;text-align:left;margin:16px 0;display:grid;gap:8px}
+.ti-card li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;background:var(--soft);font-size:13.5px;font-weight:600}
+.ti-card li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-size:12px;font-weight:800}
+.ti-go{width:100%;height:54px;border:0;border-radius:14px;background:var(--pri);color:var(--pri-ink);font-weight:800;font-size:16px;cursor:pointer}
+.auth-hint2{margin:-6px 0 16px;padding:11px 13px;border-radius:12px;background:rgba(14,165,164,.1);font-size:13px;color:var(--mute)}.auth-hint2 b{color:var(--ink)}
+@media(min-width:600px){.ti{align-items:center}}
+@media(max-width:599px){
+  body.mode-tasks .task-banner,body.mode-tasks .countdown{display:none}
+  body.mode-tasks .stats .stat:nth-child(1),body.mode-tasks .stats .stat:nth-child(4){display:none}
+  body.mode-tasks .stats{margin-top:10px}
+  .video-card{margin:0 -10px;border-radius:0!important}
+  .journey{padding:12px 6px}
+  .brand-sub{display:none}
+  .info-box{display:none}
+  body.mode-tasks .info-box{display:block}
+}
+
 </style>
 </head>
 <body>
@@ -608,6 +645,7 @@ body.mode-tasks .task-done-card{border-radius:24px}
       </div>
 
       <div class="auth-note"><b>Every session has a code.</b> You will see it inside the video. Note it down, because it is required to join your next session.</div>
+      <div class="auth-hint2"><b>New here?</b> Pick the day your coordinator told you. After every live session your tasks open on their own, no extra link needed. If tasks are pending, we take you to them right after sign-in.</div>
       <div class="auth-input-group" id="passcodeBlock" style="display:none;">
         <div class="auth-label-row"><label id="passcodeLabel" for="authPasscode">Session passcode</label><span class="auth-hint">From your last session</span></div>
         <div class="auth-input-box">
@@ -683,6 +721,7 @@ body.mode-tasks .task-done-card{border-radius:24px}
   </div>
 </div>
 
+<div class="ti" id="taskIntro" role="dialog" aria-modal="true" aria-labelledby="tiTitle"><div class="ti-card"><div class="ti-ico">📚</div><h2 id="tiTitle">Next: Your Tasks</h2><p>These are short self-paced videos. They open automatically on this page after every live session.</p><ol><li>Watch each video in order. Locked ones open when the previous is done.</li><li>Stay on this tab and tap "Yes, I'm here" when asked.</li><li>After the last task, <span id="tiNext">your next session</span> unlocks.</li></ol><button type="button" class="ti-go" id="tiGo">Start tasks</button></div></div>
 <header class="topbar">
   <div class="tb-row">
     <div class="brand-wrapper">
@@ -695,6 +734,8 @@ body.mode-tasks .task-done-card{border-radius:24px}
 </header>
 
 <div class="page">
+<section class="journey" id="journey" aria-label="Your program journey"><ol class="jr" id="jrSteps"><li><span class="jd" data-n="1"></span>Day 1<br>Live</li><li data-t="1"><span class="jd" data-n="2"></span>Day 1<br>Tasks</li><li><span class="jd" data-n="3"></span>Day 2<br>Live</li><li data-t="1"><span class="jd" data-n="4"></span>Day 2<br>Tasks</li><li><span class="jd" data-n="5"></span>Day 3<br>Live</li></ol><div class="jnow"><b id="jrTitle">Your journey</b><span id="jrText"></span></div></section>
+
   <div class="status-bar">
     <div class="live-wrap"><div class="dot" id="statusDot"></div><span id="liveStatus">Checking status…</span></div>
     <button type="button" class="viewer" id="viewerBtn"><span id="viewerCount">--</span> participants</button>
@@ -2194,5 +2235,35 @@ updateViewers();
 setInterval(updateViewers, 5000);
 setInterval(evaluateTimeLockEngine, 1000);
 </script>
+<script>
+/* v10 additive UI helpers: read-only on app state, no business logic touched */
+(function(){
+  const steps=[].slice.call(document.querySelectorAll("#jrSteps li"));
+  const ov=document.getElementById("taskIntro"); let last="SESSION", t=null;
+  const idx=()=>Math.min(4,portalMode==="TASKS"?(activeSession-1)*2+1:(activeSession-1)*2);
+  function render(){
+    if(!currentCandidate)return;
+    const i=idx(), d=activeSession, tk=portalMode==="TASKS";
+    steps.forEach((li,k)=>{li.className=(li.dataset.t?"t ":"")+(k<i?"done":k===i?"cur":"")});
+    const nx=d<3?"your Day "+(d+1)+" live session":"your completion certificate";
+    document.getElementById("jrTitle").textContent="Step "+(i+1)+" of 5 · You are in: Day "+d+(tk?" Tasks":" Live Session");
+    document.getElementById("jrText").textContent=tk
+      ?"Self-paced videos. Watch them in order, any time today. When the last one is done, "+nx+" unlocks."
+      :(d<3?"Watch to the end and note the session code. Your Day "+d+" tasks open here automatically after this session, nothing to search for."
+            :"Watch to the end. Your completion certificate unlocks after this session.");
+  }
+  function showIntro(){
+    document.getElementById("tiTitle").textContent="Next: Day "+activeSession+" Tasks";
+    document.getElementById("tiNext").textContent=activeSession<3?"Day "+(activeSession+1)+" live session":"your certificate";
+    ov.classList.add("open"); clearTimeout(t); t=setTimeout(hideIntro,9000);
+  }
+  function hideIntro(){ov.classList.remove("open");clearTimeout(t)}
+  document.getElementById("tiGo").onclick=hideIntro;
+  setInterval(()=>{
+    try{ if(portalMode!==last){ if(portalMode==="TASKS"&&currentCandidate)showIntro(); last=portalMode; } render(); }catch(e){}
+  },600);
+})();
+</script>
+
 </body>
 </html>
